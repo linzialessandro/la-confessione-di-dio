@@ -1,3 +1,4 @@
+import './assets/fonts/fonts.css'
 import './style.css'
 const coverImage = import.meta.env.BASE_URL + 'assets/cover.png'
 const pdfFile = import.meta.env.BASE_URL + 'assets/la-confessione-di-dio.pdf'
