@@ -22,10 +22,11 @@ function PrivacyPage() {
             </p>
 
             <p style="margin-bottom: var(--space-md);">
-              <strong>Video incorporato:</strong> La sezione "Musica per la Riflessione" della home incorpora un video di YouTube.
-              Il player si carica dai server di YouTube (Google) all'apertura della pagina, anche senza premere play:
-              in questo modo il tuo indirizzo IP e informazioni sul browser vengono trasmessi a Google, che può impostare
-              cookie di YouTube sul tuo dispositivo. L'utilizzo di questi dati è regolato dalla
+              <strong>Video di YouTube:</strong> La sezione "Musica per la Riflessione" della home mostra un'anteprima di un video di YouTube,
+              con immagine e caratteri serviti da questo sito. Il video si carica dai server di YouTube (Google), nella modalità
+              di protezione della privacy di YouTube, solo dopo che fai clic sull'anteprima.
+              Da quel momento il tuo indirizzo IP e informazioni sul browser vengono trasmessi a Google, e YouTube può impostare
+              cookie sul tuo dispositivo. L'utilizzo di questi dati è regolato dalla
               <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style="color: var(--color-gold); text-decoration: underline;">Privacy Policy di Google</a>.
             </p>
 
