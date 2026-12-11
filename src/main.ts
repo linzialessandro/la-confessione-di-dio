@@ -1,6 +1,9 @@
+import './assets/fonts/fonts.css'
 import './style.css'
 const coverImage = import.meta.env.BASE_URL + 'assets/cover.png'
 const pdfFile = import.meta.env.BASE_URL + 'assets/la-confessione-di-dio.pdf'
+const videoThumbnail = import.meta.env.BASE_URL + 'assets/video-thumbnail.webp'
+const youtubeVideoId = 'M6te4xieQDg'
 
 
 
@@ -127,18 +130,23 @@ function VideoSection() {
         <h2 class="video-title">Musica per la Riflessione</h2>
         <p class="video-subtitle">Un brano che accompagna i temi del libro</p>
         
-        <div class="video-container">
-
-          <iframe 
-            width="560" 
-            height="315" 
-            src="https://www.youtube.com/embed/M6te4xieQDg?si=SEr5rwCnN7TQtqpp" 
-            title="YouTube video player" 
-            frameborder="0" 
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-            referrerpolicy="strict-origin-when-cross-origin" 
-            allowfullscreen>
-          </iframe>
+        <div class="video-container" id="video-container">
+          <button type="button" class="video-facade" id="video-facade">
+            <img
+              src="${videoThumbnail}"
+              alt=""
+              class="video-facade-thumb"
+              width="1280"
+              height="720"
+            />
+            <span class="video-facade-play" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8 5.5v13l10.5-6.5z" fill="currentColor"></path>
+              </svg>
+            </span>
+            <span class="video-facade-label">Riproduci il video</span>
+            <span class="video-facade-note">Il video si carica da YouTube solo dopo il clic.</span>
+          </button>
         </div>
       </div>
     </section>
@@ -200,3 +208,20 @@ function App() {
 
 
 app.innerHTML = App()
+
+function loadYouTubeVideo() {
+  const container = document.querySelector<HTMLDivElement>('#video-container')
+  if (!container) return
+
+  const iframe = document.createElement('iframe')
+  iframe.src = `https://www.youtube-nocookie.com/embed/${youtubeVideoId}?autoplay=1`
+  iframe.title = 'Lettore video di YouTube'
+  iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'
+  iframe.referrerPolicy = 'strict-origin-when-cross-origin'
+  iframe.allowFullscreen = true
+
+  container.replaceChildren(iframe)
+  iframe.focus()
+}
+
+document.querySelector<HTMLButtonElement>('#video-facade')?.addEventListener('click', loadYouTubeVideo)

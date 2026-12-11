@@ -1,3 +1,4 @@
+import './assets/fonts/fonts.css'
 import './style.css'
 
 const licenseFile = import.meta.env.BASE_URL + 'LICENSE.txt'
@@ -16,12 +17,36 @@ function PrivacyPage() {
           
           <div class="description" style="margin: 0 auto; text-align: left; background: var(--color-bg-card); padding: var(--space-lg); border-radius: 8px; border: 1px solid rgba(201, 162, 39, 0.1);">
             <p style="margin-bottom: var(--space-md);">
-              <strong>Nessun Tracciamento:</strong> Questo sito web è progettato per rispettare la tua privacy. Non utilizziamo cookie (né tecnici, né di profilazione) per tracciare gli utenti o raccogliere dati personali durante la navigazione su queste pagine.
+              <strong>Cookie e tracciamento:</strong> Questo sito non utilizza cookie propri né strumenti di analisi.
+              I caratteri tipografici sono serviti direttamente da questo sito.
             </p>
-            
+
             <p style="margin-bottom: var(--space-md);">
-              <strong>Servizi di Terze Parti:</strong> La sezione "Dialogo con Dio" utilizza <em>Google AI Studio</em>. Quando interagisci con tale servizio, stai lasciando questo sito e l'utilizzo dei tuoi dati sarà soggetto esclusivamente alla 
+              <strong>Video di YouTube:</strong> La sezione "Musica per la Riflessione" della home mostra un'anteprima di un video di YouTube,
+              con immagine e caratteri serviti da questo sito. Il video si carica dai server di YouTube (Google), nella modalità
+              di protezione della privacy di YouTube, solo dopo che fai clic sull'anteprima.
+              Da quel momento il tuo indirizzo IP e informazioni sul browser vengono trasmessi a Google, e YouTube può impostare
+              cookie sul tuo dispositivo. L'utilizzo di questi dati è regolato dalla
               <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style="color: var(--color-gold); text-decoration: underline;">Privacy Policy di Google</a>.
+            </p>
+
+            <p style="margin-bottom: var(--space-md);">
+              <strong>Hosting:</strong> Il sito è ospitato su GitHub Pages. GitHub (Microsoft) tratta dati tecnici,
+              come gli indirizzi IP, per fornire le pagine, come descritto nell'
+              <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer" style="color: var(--color-gold); text-decoration: underline;">informativa sulla privacy di GitHub</a>.
+            </p>
+
+            <p style="margin-bottom: var(--space-md);">
+              <strong>Titolare del trattamento:</strong> Il titolare è Alessandro Linzi, contattabile all'indirizzo
+              <a href="mailto:alessandro.linzi.phd@icloud.com" style="color: var(--color-gold); text-decoration: underline;">alessandro.linzi.phd@icloud.com</a>.
+              Ai sensi del GDPR hai il diritto di accedere ai tuoi dati personali, di ottenerne la rettifica o la cancellazione,
+              di ottenerne la limitazione del trattamento o di opporti al trattamento, e alla portabilità dei dati;
+              puoi esercitare questi diritti scrivendo a quell'indirizzo.
+            </p>
+
+            <p style="margin-bottom: var(--space-md);">
+              <strong>Link esterni:</strong> I link esterni, compreso quello della sezione "Dialogo con Dio" verso <em>Google AI Studio</em>,
+              portano a siti di terzi, che hanno proprie informative sulla privacy.
             </p>
 
             <div style="margin-top: var(--space-xl); padding-top: var(--space-md); border-top: 1px solid rgba(255,255,255,0.1);">

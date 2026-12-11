@@ -419,6 +419,122 @@ p {
 }
 
 
+.video-facade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm);
+  border: none;
+  background: var(--color-bg-card);
+  color: var(--color-text-primary);
+  font-family: var(--font-ui);
+  cursor: pointer;
+}
+
+.video-facade-thumb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video-facade::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 10, 15, 0.35);
+  transition: background var(--transition-base);
+}
+
+.video-facade:hover::after {
+  background: rgba(10, 10, 15, 0.2);
+}
+
+.video-facade-play {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(10, 10, 15, 0.75);
+  border: 1px solid rgba(201, 162, 39, 0.7);
+  color: var(--color-gold-bright);
+  box-shadow: var(--shadow-gold);
+  transition: transform var(--transition-base), background var(--transition-base);
+}
+
+.video-facade-play svg {
+  width: 34px;
+  height: 34px;
+  margin-left: 3px;
+}
+
+.video-facade:hover .video-facade-play {
+  transform: scale(1.06);
+  background: rgba(10, 10, 15, 0.9);
+}
+
+.video-facade-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.video-facade-note {
+  position: relative;
+  z-index: 1;
+  max-width: 92%;
+  padding: 0.35rem 0.8rem;
+  border-radius: 4px;
+  background: rgba(10, 10, 15, 0.75);
+  color: var(--color-text-primary);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.video-container:has(.video-facade:focus-visible) {
+  outline: 3px solid var(--color-gold-bright);
+  outline-offset: 3px;
+}
+
+.video-facade:focus-visible {
+  outline: none;
+}
+
+.video-container iframe:focus-visible,
+.video-container iframe:focus {
+  outline: 3px solid var(--color-gold-bright);
+  outline-offset: -3px;
+}
+
+@media (max-width: 480px) {
+  .video-facade-play {
+    width: 60px;
+    height: 60px;
+  }
+
+  .video-facade-play svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .video-facade-note {
+    font-size: 0.85rem;
+  }
+}
+
 .video-placeholder {
   position: absolute;
   inset: 0;
