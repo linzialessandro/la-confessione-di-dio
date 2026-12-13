@@ -22,6 +22,33 @@ La teoria \(T\) è \emph{coerente} se non esiste un enunciato \(\varphi\) con \(
 Nel calcolo classico, da \(\varphi\) e \(\neg\varphi\) si deriva ogni enunciato \(\psi\). Quindi \(T\) è incoerente se e solo se \(T\) dimostra ogni enunciato. (Capitolo 2.)
 \end{osservazione}
 
+
+\section{Un sistema giocattolo}
+
+Il gioco del bar (Il mattino dopo la prima notte) è un sistema formale minimo. L'alfabeto è \(\{0, S, =\}\). L'unico assioma è \(0 = 0\). L'unica regola permette di passare da \(t = u\) a \(St = Su\).
+
+\begin{osservazione}[Un invariante]
+Ogni teorema del gioco ha la forma \(S^n0 = S^n0\) per qualche \(n \geq 0\): l'assioma ha \(n = 0\) e la regola aumenta \(n\) di uno da entrambe le parti. Quindi \(S0 = 0\) non è un teorema. Questo argomento si svolge nel metalinguaggio, per induzione sulla lunghezza delle derivazioni; il gioco non ha i mezzi per enunciarlo.
+\end{osservazione}
+
+\section{Modelli e correttezza}
+
+\begin{teorema}[Correttezza]
+Se una teoria \(T\) ha un modello, cioè una struttura in cui tutti gli assiomi di \(T\) sono veri, allora ogni teorema di \(T\) è vero in quel modello. In particolare \(T\) è coerente. (Il mattino dopo la seconda notte.)
+\end{teorema}
+
+La dimostrazione è per induzione sulla lunghezza delle derivazioni e si svolge nel metalinguaggio. Il teorema di completezza di Gödel (1929--1930) dà il viceversa per la logica del primo ordine: ogni teoria coerente ha un modello.
+
+\section{Henkin e Löb}
+
+\begin{osservazione}[La frase di Henkin]
+Sia \(H\) tale che \(T \vdash H \leftrightarrow \Prov_T(\gn{H})\), che esiste per il Lemma~\ref{lem:diag}. Henkin chiese se \(H\) sia dimostrabile. Il teorema di Löb risponde di sì: da \(T \vdash \Box H \rightarrow H\) segue \(T \vdash H\). (Il giorno della nona notte.)
+\end{osservazione}
+
+\begin{osservazione}[Una dimostrazione di coerenza che non prova niente]
+Sia \(T\) come nel Teorema~\ref{thm:g2} e sia \(C\) un enunciato tale che \(T \vdash C \leftrightarrow \Con(T + C)\). Allora \(T + C \vdash \Con(T + C)\), quindi per il Teorema~\ref{thm:g2} applicato a \(T + C\) la teoria \(T + C\) è incoerente. Una teoria che dimostra la propria coerenza è incoerente; una dimostrazione di coerenza interna non è una prova di coerenza. (Il giorno della settima notte.)
+\end{osservazione}
+
 \section{Aritmetica minima e assiomatizzazione}
 
 \begin{definizione}[Aritmetica di Robinson]
@@ -43,6 +70,9 @@ L'ipotesi è necessaria. La teoria \(\mathrm{Th}(\mathbb{N})\), formata da tutti
 \end{osservazione}
 
 \section{Numerazione di Gödel e rappresentabilità}
+
+Esempio (Il giorno della terza notte): con i codici \(0 \mapsto 1\), \(= \mapsto 2\), \(S \mapsto 3\) e la codifica tramite potenze dei primi in ordine, la formula \(S0 = S0\) ha numero \(2^3 \cdot 3^1 \cdot 5^2 \cdot 7^3 \cdot 11^1 = 2\,263\,800\). Il teorema fondamentale dell'aritmetica garantisce che la decodifica è unica.
+
 
 A ogni simbolo, formula e successione finita di formule si associa un numero naturale, il suo \emph{numero di Gödel}, con una codifica iniettiva e calcolabile, ad esempio tramite potenze di primi. Scriviamo \(\gn{\varphi}\) per il numerale del numero di Gödel di \(\varphi\). (Capitolo 3.)
 
