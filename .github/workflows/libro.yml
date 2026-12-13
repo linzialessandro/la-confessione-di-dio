@@ -5,6 +5,7 @@ on:
     paths:
       - 'libro/**'
       - 'scripts/build-pdf.sh'
+      - 'scripts/check-book.sh'
   workflow_dispatch:
 
 permissions:
