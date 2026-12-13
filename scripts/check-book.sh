@@ -53,6 +53,8 @@ check_absent "Chaitin 'argentino e americano' (non verificato)" "argentino e ame
 check_absent "graffito attribuito a Bologna (inventato)" "stazione di Bologna"
 check_absent "anni dalla tesi: ventinove (1996-2025)" "ventidue anni fa|venticinque anni fa"
 check_absent "Henkin: anno non verificato" "Henkin nel 1952"
+check_absent "prima edizione ancora scaricabile (rimossa il 13/12/2026)" "prima edizione resta scaricabile"
+if [ -e public/assets/la-confessione-di-dio-prima-edizione.pdf ] || grep -q "prima-edizione" index.html; then bad "sito: la prima edizione è stata rimossa e non deve tornare"; else ok "sito: nessuna prima edizione"; fi
 [ -d "$SRC/capitoli/giorni" ] && check_absent "Rina sepolta il mattino della prima notte, non il giorno dopo" "domattina viene sepolta"  # solo con le scene del giorno
 [ -d "$SRC/capitoli/giorni" ] && check_absent "don Aldo sapeva della tesi" "Questo non l'ho detto a nessuno"  # solo con le scene del giorno
 check_absent "mentitore presentato come frase di Gödel" "frase di Gödel è il (paradosso del )?mentitore"

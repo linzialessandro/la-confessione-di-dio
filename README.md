@@ -33,7 +33,7 @@ bash scripts/build-pdf.sh --check  # compila soltanto (libro/.build/main.pdf)
 bash scripts/check-book.sh         # controlli: parole >= 65000, log LaTeX pulito, tic, regressioni, pagine in index.html, bibliografia
 ```
 
-La prima edizione resta in `public/assets/la-confessione-di-dio-prima-edizione.pdf`. Il workflow `.github/workflows/libro.yml` compila il libro in ogni PR che tocca `libro/`; il deploy su Pages resta separato.
+Il workflow `.github/workflows/libro.yml` compila il libro in ogni PR che tocca `libro/`; il deploy su Pages resta separato.
 
 ## 💻 Sviluppo Locale
 
