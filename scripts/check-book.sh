@@ -58,6 +58,20 @@ check_absent "mentitore presentato come frase di Gödel" "frase di Gödel è il 
 check_absent "'ogni sistema abbastanza complesso è incompleto'" "abbastanza complesso è incompleto"
 check_absent "lineette come trattino di dialogo" "—"
 
+check_absent "figlio di Ernesto morto nel 1994 (con 'trent'anni' di candele deve essere 1988)" "febbre, nel 1994|sei anni, 1994"
+check_absent "don Aldo ha ottantotto anni, non ottantanove" "Ottantanove anni"
+check_absent "il parroco di San Rocco non si chiama Paolo (è il nome del figlio di Ernesto)" "don Paolo di San Rocco"
+check_absent "Giulia non era al bar venerdì con Aldo" "a Giulia venerdì, al bar"
+
+# Il sito deve dichiarare il numero di pagine vero del PDF
+for want in "Seconda edizione (2026), $pages pagine" "\"numberOfPages\": $pages,"; do
+	if grep -qF "$want" index.html; then ok "index.html: $want"; else bad "index.html non dice: $want"; fi
+done
+
+# Indice: ogni parte una volta sola (bug: voci doppie da \part* più \addcontentsline)
+np=$(grep -c '{part}' libro/.build/main.toc 2>/dev/null || echo 0)
+if [ "$np" -eq 3 ]; then ok "indice: 3 parti"; else bad "indice: $np voci di parte (attese 3)"; fi
+
 # Bibliografia: solo voci verificate, almeno 11
 nb=$(grep -c '\\bibitem' libro/backmatter/bibliografia.tex)
 if [ "$nb" -ge 11 ]; then ok "bibliografia: $nb voci"; else bad "bibliografia: $nb voci (< 11)"; fi
