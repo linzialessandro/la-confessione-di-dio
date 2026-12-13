@@ -6,7 +6,7 @@
   --color-bg-elevated: #222230;
 
 
-  --color-gold-dim: #8b7355;
+  --color-gold-dim: #9a8160;
   --color-gold: #c9a227;
   --color-gold-bright: #e6c74c;
   --color-gold-glow: #ffd700;
@@ -20,7 +20,7 @@
 
   --color-text-primary: #f0ebe3;
   --color-text-secondary: #a8a4a0;
-  --color-text-muted: #6b6763;
+  --color-text-muted: #8c8884;
 
 
   --color-accent: #c9a227;
@@ -662,7 +662,7 @@ p {
 .footer-title {
   font-family: var(--font-display);
   font-size: 1.2rem;
-  color: var(--color-gold-dim);
+  color: var(--color-gold);
   margin-bottom: var(--space-xs);
 }
 
@@ -758,4 +758,48 @@ p {
 ::selection {
   background: rgba(201, 162, 39, 0.3);
   color: var(--color-text-primary);
+}
+
+.download-note {
+  margin-top: var(--space-sm);
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.about-container {
+  max-width: 720px;
+  text-align: center;
+}
+
+.about h3 {
+  margin-top: var(--space-lg);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--color-gold);
+}
+
+.about .description {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.about a {
+  color: var(--color-gold);
+  text-decoration: underline;
+}
+
+a:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid var(--color-gold-bright);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
 }
