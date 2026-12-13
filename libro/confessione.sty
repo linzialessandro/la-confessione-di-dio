@@ -1,0 +1,57 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{confessione}[2026/12/13 Stile per La Confessione di Dio]
+\RequirePackage[a5paper,inner=18mm,outer=15mm,top=18mm,bottom=22mm]{geometry}
+\RequirePackage{fontspec}
+\RequirePackage{polyglossia}
+\setmainlanguage{italian}
+\RequirePackage{amsmath,amssymb,amsthm,mathtools}
+\RequirePackage{unicode-math}
+\IfFontExistsTF{EB Garamond}{\setmainfont{EB Garamond}[Numbers=OldStyle]}{\IfFontExistsTF{EB Garamond 12}{\setmainfont{EB Garamond 12}[Numbers=OldStyle]}{\setmainfont{TeX Gyre Pagella}}}
+\setmathfont{Latin Modern Math}[Scale=MatchLowercase]
+\RequirePackage[protrusion=true]{microtype}
+\RequirePackage[autostyle]{csquotes}
+\RequirePackage{titlesec}
+\RequirePackage{fancyhdr}
+\RequirePackage{enumitem}
+\RequirePackage[hidelinks,pdflang={it-IT}]{hyperref}
+\titleformat{\chapter}[display]{\centering\normalfont}{\large\scshape\chaptertitlename\ \thechapter}{1ex}{\LARGE\scshape}[\vspace{1ex}]
+\titleformat{name=\chapter,numberless}[display]{\centering\normalfont}{}{0pt}{\LARGE\scshape}[\vspace{1ex}]
+\titlespacing*{\chapter}{0pt}{12ex}{8ex}
+\titleformat{\section}{\centering\normalfont\large\scshape}{}{0pt}{}
+\titleformat{\subsection}{\normalfont\scshape}{\thesubsection}{0.6em}{}
+\titleformat{\part}[display]{\centering\normalfont}{}{0pt}{\Huge\scshape}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\small\scshape La confessione di Dio}
+\fancyhead[RO]{\small\scshape\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\setlength{\parskip}{0pt}
+\newlength{\battutarientro}\setlength{\battutarientro}{1.2em}
+\newcommand{\battuta}[2]{\par\vspace{0.45ex}\noindent\hangindent=\battutarientro\hangafter=1{\scshape #1.}\enspace #2\par}
+\newcommand{\Dio}[1]{\battuta{Dio}{#1}}
+\newcommand{\Prete}[1]{\battuta{Don Michele}{#1}}
+\newcommand{\Sac}[1]{\battuta{Ernesto}{#1}}
+\newcommand{\did}[1]{\par\vspace{0.6ex}{\centering\itshape\small #1\par}\vspace{0.6ex}}
+\newcommand{\cit}[1]{\emph{#1}}
+\newenvironment{soliloquio}{\par\vspace{2ex}\begin{center}\scshape ✳\end{center}\vspace{1ex}\noindent{\scshape Dio, solo.}\enspace\ignorespaces}{\par\vspace{2ex}}
+\newcommand{\notte}[1]{\section*{#1}}
+\newcommand{\gn}[1]{\ulcorner #1\urcorner}
+\DeclareMathOperator{\Prov}{Prov}
+\DeclareMathOperator{\Con}{Con}
+\newcommand{\Dt}{\mathsf{D}}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\Q}{\mathsf{Q}}
+\newtheoremstyle{libro}{1.2ex}{1.2ex}{\itshape}{}{\scshape}{.}{0.5em}{}
+\theoremstyle{libro}
+\newtheorem{teorema}{Teorema}[section]
+\newtheorem{lemma}[teorema]{Lemma}
+\newtheorem{corollario}[teorema]{Corollario}
+\newtheoremstyle{librodef}{1.2ex}{1.2ex}{\normalfont}{}{\scshape}{.}{0.5em}{}
+\theoremstyle{librodef}
+\newtheorem{definizione}[teorema]{Definizione}
+\newtheorem{osservazione}[teorema]{Osservazione}
+\renewcommand{\qedsymbol}{$\square$}
+\endinput

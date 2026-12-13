@@ -1,0 +1,32 @@
+name: Controllo del libro (LaTeX)
+
+on:
+  pull_request:
+    paths:
+      - 'libro/**'
+      - 'scripts/build-pdf.sh'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  latex:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install TeX Live
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk texlive-luatex texlive-latex-recommended texlive-latex-extra texlive-lang-italian texlive-science fonts-ebgaramond fonts-lmodern texlive-fonts-recommended tex-gyre
+
+      - name: Build the PDF (check only)
+        run: bash scripts/build-pdf.sh --check
+
+      - name: Upload the PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: la-confessione-di-dio
+          path: libro/.build/main.pdf

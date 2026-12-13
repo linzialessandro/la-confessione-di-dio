@@ -1,0 +1,154 @@
+\chapter*{Appendice tecnica}
+\addcontentsline{toc}{chapter}{Appendice tecnica}
+\markboth{Appendice tecnica}{}
+\setcounter{section}{0}
+\renewcommand{\thesection}{A.\arabic{section}}
+
+Questa appendice enuncia con precisione i risultati usati nel dialogo. Segue l'ordine delle notti. Le dimostrazioni complete si trovano nei manuali della bibliografia, in particolare quello di Peter Smith; qui diamo le idee principali.
+
+\section{Linguaggi, teorie, dimostrazioni}
+
+Fissiamo il linguaggio del primo ordine dell'aritmetica \(\mathcal{L}_A\), con il simbolo di costante \(0\), il simbolo di funzione unario \(S\) (successivo) e i simboli binari \(+\) e \(\cdot\). Il numerale \(\overline{n}\) è il termine \(S\cdots S0\) con \(n\) simboli \(S\).
+
+\begin{definizione}[Teoria]
+Una \emph{teoria} \(T\) in un linguaggio che estende \(\mathcal{L}_A\) è un insieme di enunciati, gli assiomi di \(T\). Scriviamo \(T \vdash \varphi\) quando esiste una derivazione di \(\varphi\) dagli assiomi di \(T\) nel calcolo classico del primo ordine. Una derivazione è una successione finita di formule. (Capitolo 1.)
+\end{definizione}
+
+\begin{definizione}[Completezza e coerenza]
+La teoria \(T\) è \emph{coerente} se non esiste un enunciato \(\varphi\) con \(T \vdash \varphi\) e \(T \vdash \neg\varphi\). È \emph{completa} se per ogni enunciato \(\varphi\) del suo linguaggio vale \(T \vdash \varphi\) oppure \(T \vdash \neg\varphi\). (Capitoli 1 e 2.)
+\end{definizione}
+
+\begin{osservazione}[Principio di esplosione]
+Nel calcolo classico, da \(\varphi\) e \(\neg\varphi\) si deriva ogni enunciato \(\psi\). Quindi \(T\) è incoerente se e solo se \(T\) dimostra ogni enunciato. (Capitolo 2.)
+\end{osservazione}
+
+\section{Aritmetica minima e assiomatizzazione}
+
+\begin{definizione}[Aritmetica di Robinson]
+L'aritmetica di Robinson \(\Q\) ha i sette assiomi seguenti, con le variabili quantificate universalmente:
+\begin{align*}
+&S x \neq 0, && S x = S y \rightarrow x = y, && x \neq 0 \rightarrow \exists y\,(x = S y),\\
+&x + 0 = x, && x + S y = S(x + y), && x \cdot 0 = 0,\\
+&x \cdot S y = (x \cdot y) + x.
+\end{align*}
+(Capitolo 3.)
+\end{definizione}
+
+\begin{definizione}[Assiomatizzazione ricorsiva]
+La teoria \(T\) è \emph{ricorsivamente assiomatizzata} se l'insieme dei numeri di Gödel dei suoi assiomi è decidibile, cioè riconosciuto da una procedura meccanica che termina sempre. (Capitolo 3.)
+\end{definizione}
+
+\begin{osservazione}
+L'ipotesi è necessaria. La teoria \(\mathrm{Th}(\mathbb{N})\), formata da tutti gli enunciati di \(\mathcal{L}_A\) veri nei numeri naturali, è coerente e completa e contiene \(\Q\). Per il primo teorema di incompletezza non è ricorsivamente assiomatizzabile.
+\end{osservazione}
+
+\section{Numerazione di Gödel e rappresentabilità}
+
+A ogni simbolo, formula e successione finita di formule si associa un numero naturale, il suo \emph{numero di Gödel}, con una codifica iniettiva e calcolabile, ad esempio tramite potenze di primi. Scriviamo \(\gn{\varphi}\) per il numerale del numero di Gödel di \(\varphi\). (Capitolo 3.)
+
+\begin{teorema}[Rappresentabilità]
+Ogni relazione ricorsiva primitiva \(R \subseteq \mathbb{N}^k\) è rappresentabile in \(\Q\): esiste una formula \(\rho(x_1,\dots,x_k)\) tale che, per ogni \(n_1,\dots,n_k\), se \(R(n_1,\dots,n_k)\) allora \(\Q \vdash \rho(\overline{n_1},\dots,\overline{n_k})\), e altrimenti \(\Q \vdash \neg\rho(\overline{n_1},\dots,\overline{n_k})\).
+\end{teorema}
+
+Sia \(T\) ricorsivamente assiomatizzata. La relazione \enquote{\(m\) è il numero di una derivazione in \(T\) dell'enunciato con numero \(n\)} è decidibile. Se l'insieme degli assiomi è ricorsivo primitivo, cosa che si può sempre ottenere per teorema di Craig, la relazione è ricorsiva primitiva. La rappresentiamo con una formula \(\mathrm{Dim}_T(x,y)\) e poniamo
+\[
+\Prov_T(y) \coloneqq \exists x\, \mathrm{Dim}_T(x,y), \qquad \Con(T) \coloneqq \neg\Prov_T(\gn{0 = S0}).
+\]
+
+\section{Il lemma diagonale}
+
+\begin{lemma}[Lemma diagonale]\label{lem:diag}
+Sia \(T\) una teoria che contiene \(\Q\). Per ogni formula \(\varphi(x)\) con la sola variabile libera \(x\) esiste un enunciato \(\delta\) tale che
+\[
+T \vdash \delta \leftrightarrow \varphi(\gn{\delta}).
+\]
+\end{lemma}
+
+\begin{proof}[Idea]
+La funzione che manda il numero di una formula \(\psi(x)\) nel numero di \(\psi(\gn{\psi})\) è ricorsiva primitiva, quindi rappresentabile da una formula \(\sigma(x,y)\). Sia \(\psi(x) \coloneqq \exists y\,(\sigma(x,y) \wedge \varphi(y))\) e sia \(\delta \coloneqq \psi(\gn{\psi})\). Il numero di \(\delta\) è il valore della funzione in \(\gn{\psi}\), e da qui si deriva l'equivalenza in \(T\). (Capitolo 4.)
+\end{proof}
+
+\section{Il primo teorema di incompletezza}
+
+\begin{definizione}[ω-coerenza]
+La teoria \(T\) è \emph{ω-coerente} se non esiste una formula \(\varphi(x)\) tale che \(T \vdash \exists x\, \varphi(x)\) e, per ogni \(n\), \(T \vdash \neg\varphi(\overline{n})\). Ogni teoria ω-coerente è coerente; il viceversa è falso (Osservazione~\ref{oss:omega}).
+\end{definizione}
+
+\begin{teorema}[Gödel, 1931]\label{thm:g1}
+Sia \(T\) una teoria ricorsivamente assiomatizzata che contiene \(\Q\). Sia \(G\) un enunciato tale che \(T \vdash G \leftrightarrow \neg\Prov_T(\gn{G})\), che esiste per il Lemma~\ref{lem:diag}.
+\begin{enumerate}[label=(\alph*)]
+\item Se \(T\) è coerente, allora \(T \nvdash G\).
+\item Se \(T\) è ω-coerente, allora \(T \nvdash \neg G\).
+\end{enumerate}
+Inoltre, se \(T\) è coerente, \(G\) è vero nei numeri naturali. (Capitolo 5.)
+\end{teorema}
+
+\begin{proof}[Idea]
+(a) Se \(m\) è il numero di una derivazione di \(G\), allora \(T \vdash \mathrm{Dim}_T(\overline{m},\gn{G})\), quindi \(T \vdash \Prov_T(\gn{G})\), e con l'equivalenza \(T \vdash \neg G\). (b) Per (a), nessun \(m\) è il numero di una derivazione di \(G\), quindi \(T \vdash \neg\mathrm{Dim}_T(\overline{m},\gn{G})\) per ogni \(m\). Se \(T \vdash \neg G\), allora \(T \vdash \exists x\,\mathrm{Dim}_T(x,\gn{G})\), contro l'ω-coerenza.
+\end{proof}
+
+\begin{teorema}[Rosser, 1936]
+Sia \(T\) una teoria coerente, ricorsivamente assiomatizzata, che contiene \(\Q\). Allora esiste un enunciato \(R\) tale che \(T \nvdash R\) e \(T \nvdash \neg R\). In particolare \(T\) è incompleta. (Capitolo 5.)
+\end{teorema}
+
+L'enunciato di Rosser dice, informalmente: \enquote{per ogni mia derivazione esiste una derivazione più corta della mia negazione}.
+
+\section{Indecidibilità e progressioni}
+
+\begin{teorema}[Turing, 1936]
+Non esiste una macchina di Turing che, dato il codice di una macchina \(M\) e un ingresso \(w\), decida se \(M\) si ferma su \(w\). (Capitolo 6.)
+\end{teorema}
+
+\begin{osservazione}
+Se \(T\) è coerente, ricorsivamente assiomatizzata e contiene \(\Q\), anche \(T + G\) lo è, se \(G\) è vero. Il Teorema~\ref{thm:g1} si applica di nuovo a \(T + G\). Iterando lungo gli ordinali si ottengono le progressioni studiate da Turing nel 1939. Nessuna teoria ricorsivamente assiomatizzata della progressione è completa. (Capitolo 6.)
+\end{osservazione}
+
+\begin{teorema}[Chaitin, 1974, forma informale]
+Per ogni teoria \(T\) ricorsivamente assiomatizzata, coerente e corretta sull'aritmetica esiste una costante \(c_T\) tale che \(T\) non dimostra, per nessuna stringa \(s\), l'enunciato \enquote{la complessità di Kolmogorov di \(s\) supera \(c_T\)}. (Capitolo 6.)
+\end{teorema}
+
+\section{Il secondo teorema di incompletezza}
+
+\begin{definizione}[Condizioni di derivabilità]
+Scriviamo \(\Box\varphi\) per \(\Prov_T(\gn{\varphi})\). Le condizioni di Hilbert, Bernays e Löb sono, per ogni coppia di enunciati \(\varphi,\psi\):
+\begin{enumerate}[label=(D\arabic*)]
+\item se \(T \vdash \varphi\), allora \(T \vdash \Box\varphi\);
+\item \(T \vdash \Box(\varphi \rightarrow \psi) \rightarrow (\Box\varphi \rightarrow \Box\psi)\);
+\item \(T \vdash \Box\varphi \rightarrow \Box\Box\varphi\).
+\end{enumerate}
+Valgono se \(T\) contiene l'aritmetica di Peano \(\PA\) e \(\Prov_T\) è costruito in modo naturale. Per teorie più deboli, come \(\Q\), servono cautele; il secondo teorema vale comunque per ogni teoria coerente e ricorsivamente assiomatizzata che contenga \(\PA\). (Capitolo 7.)
+\end{definizione}
+
+\begin{teorema}[Gödel, 1931]\label{thm:g2}
+Sia \(T\) una teoria coerente, ricorsivamente assiomatizzata, che contiene \(\PA\). Allora \(T \nvdash \Con(T)\). (Capitolo 7.)
+\end{teorema}
+
+\begin{proof}[Idea]
+Con (D1)--(D3) si formalizza in \(T\) la parte (a) del Teorema~\ref{thm:g1}: \(T \vdash \Con(T) \rightarrow G\). Se \(T \vdash \Con(T)\), allora \(T \vdash G\), contro la parte (a).
+\end{proof}
+
+\begin{osservazione}\label{oss:omega}
+Se \(T\) è come nel Teorema~\ref{thm:g2}, allora \(T + \neg\Con(T)\) è coerente: altrimenti \(T \vdash \Con(T)\). Ma \(T + \neg\Con(T)\) non è ω-coerente e non è corretta: dimostra \(\exists x\,\mathrm{Dim}_T(x,\gn{0=S0})\), mentre per ogni \(m\) dimostra \(\neg\mathrm{Dim}_T(\overline{m},\gn{0=S0})\). (Capitolo 7.)
+\end{osservazione}
+
+\begin{osservazione}[Gentzen, 1936]
+La coerenza di \(\PA\) si dimostra in una teoria che aggiunge a una parte debole dell'aritmetica l'induzione transfinita fino all'ordinale \(\varepsilon_0\). Questo principio non è dimostrabile in \(\PA\). (Capitolo 7.)
+\end{osservazione}
+
+\section{Verità e riflessione}
+
+\begin{teorema}[Tarski]
+Sia \(T\) una teoria coerente che contiene \(\Q\). Non esiste una formula \(V(x)\) tale che, per ogni enunciato \(\varphi\), \(T \vdash V(\gn{\varphi}) \leftrightarrow \varphi\). In particolare l'insieme dei numeri degli enunciati veri in \(\mathbb{N}\) non è definibile in \(\mathcal{L}_A\). (Capitolo 8.)
+\end{teorema}
+
+\begin{proof}[Idea]
+Applicando il Lemma~\ref{lem:diag} a \(\neg V(x)\) si ottiene \(L\) con \(T \vdash L \leftrightarrow \neg V(\gn{L})\). Insieme a \(T \vdash V(\gn{L}) \leftrightarrow L\), si ha \(T \vdash L \leftrightarrow \neg L\), contro la coerenza.
+\end{proof}
+
+\begin{teorema}[Löb, 1955]
+Sia \(T\) una teoria ricorsivamente assiomatizzata che contiene \(\PA\). Per ogni enunciato \(\varphi\), se \(T \vdash \Box\varphi \rightarrow \varphi\), allora \(T \vdash \varphi\). (Capitolo 9.)
+\end{teorema}
+
+\begin{corollario}
+Con \(\varphi\) uguale a \(0 = S0\) si riottiene il Teorema~\ref{thm:g2}: \(\Box(0=S0) \rightarrow 0 = S0\) equivale in \(T\) a \(\Con(T)\). Quindi, se \(T\) è coerente, \(T\) non dimostra lo schema di riflessione \(\Box\varphi \rightarrow \varphi\) per tutti gli enunciati \(\varphi\). (Capitolo 9.)
+\end{corollario}
