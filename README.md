@@ -22,6 +22,18 @@
 - **CSS Custom Properties** - Design system flessibile
 - **HTML5** - Markup semantico con SEO ottimizzato
 
+## 📚 Il libro (sorgenti LaTeX)
+
+I sorgenti della seconda edizione sono in `libro/` (`main.tex`, `confessione.sty`, `frontmatter/`, `capitoli/`, `backmatter/`).
+
+```bash
+# Richiede LuaLaTeX, latexmk, polyglossia con l'italiano, il font EB Garamond
+bash scripts/build-pdf.sh          # compila e copia in public/assets/la-confessione-di-dio.pdf
+bash scripts/build-pdf.sh --check  # compila soltanto (libro/.build/main.pdf)
+```
+
+La prima edizione resta in `public/assets/la-confessione-di-dio-prima-edizione.pdf`. Il workflow `.github/workflows/libro.yml` compila il libro in ogni PR che tocca `libro/`; il deploy su Pages resta separato.
+
 ## 💻 Sviluppo Locale
 
 ### Prerequisiti
