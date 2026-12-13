@@ -21,7 +21,7 @@ if [ "$words" -ge "$MIN_WORDS" ]; then ok "parole >= $MIN_WORDS"; else bad "paro
 # Log LaTeX: overfull, glifi mancanti, riferimenti non definiti
 for pat in "Overfull" "Missing character" "Reference .* undefined" "Citation .* undefined" "There were undefined references"; do
 	n=$(grep -cE "$pat" "$LOG" || true)
-	if [ "$n" -eq 0 ]; then ok "log: nessun '$pat'"; else bad "log: $n volte '$pat'"; fi
+	if [ "$n" -eq 0 ]; then ok "log: nessun '$pat'"; else bad "log: $n volte '$pat'"; grep -E "$pat" "$LOG" | sort | uniq -c | head -5; fi
 done
 
 # Tic verbali della prima edizione: massimo per 10.000 parole
