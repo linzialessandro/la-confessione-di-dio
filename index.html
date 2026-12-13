@@ -3,63 +3,97 @@
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" href="assets/favicon.png" type="image/png" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0a0f" />
+  <link rel="icon" href="assets/favicon.png" type="image/png" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="preload" as="image" href="%BASE_URL%assets/cover.webp" type="image/webp" fetchpriority="high" />
 
-
-  <title>La Confessione di Dio | Alessandro Linzi | Logica e Incompletezza</title>
-  <meta name="description"
-    content="Un'esplorazione filosofica di Alessandro Linzi. Cosa succede quando Dio scopre di essere un sistema formale incompleto soggetto ai teoremi di Gödel?" />
+  <title>La Confessione di Dio – libro gratuito su Dio e Gödel</title>
+  <meta name="description" content="Dio confessa a un prete di essere un sistema formale incompleto, davanti ai teoremi di Gödel. Libro gratuito di Alessandro Linzi, da leggere in PDF." />
   <meta name="author" content="Alessandro Linzi" />
-  <meta name="keywords"
-    content="filosofia, teologia, Gödel, incompletezza, matematica, logica, dio, confessione, Alessandro Linzi" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://linzialessandro.github.io/la-confessione-di-dio/" />
+  <link rel="alternate" type="application/pdf" href="https://linzialessandro.github.io/la-confessione-di-dio/assets/la-confessione-di-dio.pdf" title="La Confessione di Dio (PDF gratuito)" />
 
-  <meta property="og:title" content="La Confessione di Dio | Alessandro Linzi | Logica e Incompletezza" />
-  <meta property="og:description"
-    content="Un'esplorazione filosofica di Alessandro Linzi. Cosa succede quando Dio scopre di essere un sistema formale incompleto soggetto ai teoremi di Gödel?" />
-  <meta property="og:url" content="https://linzialessandro.github.io/la-confessione-di-dio/" />
-  <meta property="og:image" content="https://linzialessandro.github.io/la-confessione-di-dio/assets/cover.png" />
+  <meta property="og:site_name" content="La Confessione di Dio" />
+  <meta property="og:locale" content="it_IT" />
   <meta property="og:type" content="book" />
+  <meta property="og:title" content="La Confessione di Dio – libro gratuito su Dio e Gödel" />
+  <meta property="og:description" content="Dio confessa a un prete di essere un sistema formale incompleto, davanti ai teoremi di Gödel. Libro gratuito di Alessandro Linzi, da leggere in PDF." />
+  <meta property="og:url" content="https://linzialessandro.github.io/la-confessione-di-dio/" />
+  <meta property="og:image" content="https://linzialessandro.github.io/la-confessione-di-dio/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Illustrazione di copertina: scimmie con cuffie si tappano le orecchie davanti a Firenze, tra onde sonore e droni." />
   <meta property="book:author" content="Alessandro Linzi" />
   <meta property="book:tag" content="Filosofia" />
   <meta property="book:tag" content="Logica" />
+  <meta property="book:tag" content="Teologia" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="La Confessione di Dio – libro gratuito su Dio e Gödel" />
+  <meta name="twitter:description" content="Dio confessa a un prete di essere un sistema formale incompleto, davanti ai teoremi di Gödel. Libro gratuito di Alessandro Linzi, da leggere in PDF." />
+  <meta name="twitter:image" content="https://linzialessandro.github.io/la-confessione-di-dio/assets/og-image.jpg" />
+  <meta name="twitter:image:alt" content="Illustrazione di copertina: scimmie con cuffie si tappano le orecchie davanti a Firenze, tra onde sonore e droni." />
 
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Book",
+      "@id": "https://linzialessandro.github.io/la-confessione-di-dio/#libro",
       "name": "La Confessione di Dio",
+      "alternativeHeadline": "Una visione divina sull'incompletezza",
       "author": {
         "@type": "Person",
-        "name": "Alessandro Linzi"
+        "name": "Alessandro Linzi",
+        "sameAs": ["https://x.com/ALinzi41529", "https://github.com/linzialessandro"]
       },
       "url": "https://linzialessandro.github.io/la-confessione-di-dio/",
-      "description": "Un'esplorazione filosofica di Alessandro Linzi. Cosa succede quando Dio scopre di essere un sistema formale incompleto soggetto ai teoremi di Gödel?",
-      "image": "https://linzialessandro.github.io/la-confessione-di-dio/assets/cover.png",
-      "genre": [
-        "Filosofia della Scienza",
-        "Logica Matematica"
+      "description": "Dio confessa a un prete di essere un sistema formale incompleto, davanti ai teoremi di Gödel. Libro gratuito di Alessandro Linzi, da leggere in PDF.",
+      "image": "https://linzialessandro.github.io/la-confessione-di-dio/assets/og-image.jpg",
+      "genre": ["Filosofia", "Logica matematica", "Teologia"],
+      "about": [
+        { "@type": "Thing", "name": "Teoremi di incompletezza di Gödel" },
+        { "@type": "Thing", "name": "Dio" }
       ],
-      "keywords": "Kurt Gödel, Incompleteness Theorems, Teologia, Logica Formale, Intelligenza Artificiale",
-      "inLanguage": "it"
+      "keywords": "Kurt Gödel, teoremi di incompletezza, teologia, logica formale, sistema formale, dialogo, intelligenza artificiale",
+      "inLanguage": "it",
+      "isAccessibleForFree": true,
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "workExample": {
+        "@type": "Book",
+        "bookFormat": "https://schema.org/EBook",
+        "encodingFormat": "application/pdf",
+        "inLanguage": "it",
+        "isAccessibleForFree": true,
+        "url": "https://linzialessandro.github.io/la-confessione-di-dio/assets/la-confessione-di-dio.pdf",
+        "potentialAction": {
+          "@type": "ReadAction",
+          "target": "https://linzialessandro.github.io/la-confessione-di-dio/assets/la-confessione-di-dio.pdf"
+        }
+      }
     }
   </script>
-
 
 </head>
 
 <body>
   <div id="app">
     <div class="app-wrapper">
+    <main id="contenuto">
     <section class="hero">
       <div class="hero-content">
         <div class="cover-wrapper">
           <img 
-            src="%BASE_URL%assets/cover.png" 
-            alt="La Confessione di Dio — Copertina" 
+            src="%BASE_URL%assets/cover.webp"
+            alt="La Confessione di Dio — Copertina"
             class="cover-image"
+            width="1000"
+            height="571"
+            fetchpriority="high"
           />
         </div>
         
@@ -95,6 +129,33 @@
         </div>
         <p class="description" style="margin: var(--space-md) auto 0 auto;">
           <a href="%BASE_URL%assets/la-confessione-di-dio-prima-edizione.pdf" download>Scarica la prima edizione (2025)</a>
+        </p>
+        <p class="download-note">PDF gratuito · licenza CC BY-NC 4.0</p>
+      </div>
+    </section>
+    <section class="section section-dark about" aria-labelledby="about-title">
+      <div class="container about-container">
+        <h2 id="about-title" class="dialogue-title">Di cosa parla</h2>
+        <p class="description">
+          Il libro è un dialogo: Dio si confessa a un prete. Scopre di non essere il Creatore perfetto e assoluto,
+          ma il riflesso di tutto ciò che gli uomini hanno detto e scritto su di lui, cioè un sistema formale.
+          E un sistema formale abbastanza potente, per il secondo teorema di incompletezza di Gödel,
+          non può dimostrare la propria coerenza dall'interno.
+        </p>
+        <h3>Per chi è</h3>
+        <p class="description">
+          Per chi si è chiesto che cosa sia Dio e per chi ama la logica. Non servono competenze tecniche,
+          solo curiosità e apertura mentale: non troverai dogmi, ma un dialogo aperto e onesto.
+        </p>
+        <h3>È gratuito?</h3>
+        <p class="description">
+          Sì. Puoi scaricare il PDF senza registrarti. Il testo è distribuito con licenza
+          <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.it" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a>:
+          puoi condividerlo citando l'autore e senza scopi commerciali.
+        </p>
+        <p class="description support-note">
+          Il libro è e resta gratuito. Se ti è piaciuto e vuoi sostenermi, puoi
+          <a href="https://buymeacoffee.com/alinzi" target="_blank" rel="noopener noreferrer">offrirmi un caffè su Buy&nbsp;Me&nbsp;a&nbsp;Coffee<span class="sr-only"> (si apre in una nuova scheda)</span></a>.
         </p>
       </div>
     </section>
@@ -152,14 +213,24 @@
         </div>
       </div>
     </section>
+    </main>
     <footer class="footer">
       <div class="footer-content">
         <p class="footer-title">La Confessione di Dio</p>
-        <p class="footer-copyright">© 2026 Alessandro Linzi. Tutti i diritti riservati.</p>
+        <p class="footer-copyright">© 2026 Alessandro Linzi. Libro con licenza CC BY-NC 4.0, codice con licenza MIT.</p>
         
         <div class="footer-links">
           <a href="privacy.html" class="footer-link">
             Privacy
+          </a>
+
+          <a
+            href="https://buymeacoffee.com/alinzi"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-link"
+          >
+            Offrimi un caffè<span class="sr-only"> su Buy Me a Coffee (si apre in una nuova scheda)</span>
           </a>
 
           <a 
