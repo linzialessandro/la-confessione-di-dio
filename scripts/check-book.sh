@@ -52,8 +52,8 @@ check_absent "Chaitin 'argentino e americano' (non verificato)" "argentino e ame
 check_absent "graffito attribuito a Bologna (inventato)" "stazione di Bologna"
 check_absent "anni dalla tesi: sono ventidue, non venticinque" "venticinque anni fa"
 check_absent "Henkin: anno non verificato" "Henkin nel 1952"
-check_absent "Rina sepolta il mattino della prima notte, non il giorno dopo" "domattina viene sepolta"
-check_absent "don Aldo sapeva della tesi" "Questo non l'ho detto a nessuno"
+[ -d "$SRC/capitoli/giorni" ] && check_absent "Rina sepolta il mattino della prima notte, non il giorno dopo" "domattina viene sepolta"  # solo con le scene del giorno
+[ -d "$SRC/capitoli/giorni" ] && check_absent "don Aldo sapeva della tesi" "Questo non l'ho detto a nessuno"  # solo con le scene del giorno
 check_absent "mentitore presentato come frase di Gödel" "frase di Gödel è il (paradosso del )?mentitore"
 check_absent "'ogni sistema abbastanza complesso è incompleto'" "abbastanza complesso è incompleto"
 check_absent "lineette come trattino di dialogo" "—"
@@ -63,7 +63,7 @@ check_absent "don Aldo ha ottantotto anni, non ottantanove" "Ottantanove anni"
 check_absent "il parroco di San Rocco non si chiama Paolo (è il nome del figlio di Ernesto)" "don Paolo di San Rocco"
 check_absent "Giulia non era al bar venerdì con Aldo" "a Giulia venerdì, al bar"
 
-check_absent "Lucas già discusso con Giulia domenica: la decima notte non può dirlo nuovo" "ho sempre voluto discutere con qualcuno"
+[ -d "$SRC/capitoli/giorni" ] && check_absent "Lucas già discusso con Giulia domenica: la decima notte non può dirlo nuovo" "ho sempre voluto discutere con qualcuno"  # solo con le scene del giorno
 check_absent "voto di laurea su 30 invece che su 110" "Trenta su trenta|Mi diede trenta"
 
 # Il sito deve dichiarare il numero di pagine vero del PDF
