@@ -34,9 +34,22 @@
 \newcommand{\Dio}[1]{\battuta{Dio}{#1}}
 \newcommand{\Prete}[1]{\battuta{Don Michele}{#1}}
 \newcommand{\Sac}[1]{\battuta{Ernesto}{#1}}
+\newcommand{\Voce}[1]{\battuta{La voce}{#1}}
+\newcommand{\Giulia}[1]{\battuta{Giulia}{#1}}
+\newcommand{\Bruno}[1]{\battuta{Bruno}{#1}}
+\newcommand{\Irene}[1]{\battuta{Irene}{#1}}
+\newcommand{\Lele}[1]{\battuta{Lele}{#1}}
+\newcommand{\Nando}[1]{\battuta{Nando}{#1}}
+\newcommand{\Lidia}[1]{\battuta{Lidia}{#1}}
+\newcommand{\Matilde}[1]{\battuta{Matilde}{#1}}
+\newcommand{\Aldo}[1]{\battuta{Don Aldo}{#1}}
+\newcommand{\Vescovo}[1]{\battuta{Il vescovo}{#1}}
+% Citazione interna: la CI (scripts/check-book.sh) verifica che #2 stia sulla pagina di #1
+\newcommand{\citapagina}[2]{a pagina~\pageref{#1}: \enquote{#2}}
+% Parte numerata a parole, con voce nell'indice
+\newcommand{\parte}[2]{\cleardoublepage\thispagestyle{empty}\vspace*{0.3\textheight}{\centering\normalfont\Huge\scshape #1\par\vspace{2ex}\large\scshape #2\par}\addcontentsline{toc}{part}{#1. #2}\cleardoublepage}
 \newcommand{\did}[1]{\par\vspace{0.6ex}{\centering\itshape\small #1\par}\vspace{0.6ex}}
 \newcommand{\cit}[1]{\emph{#1}}
-\newenvironment{soliloquio}{\par\vspace{2ex}\begin{center}*\quad*\quad*\end{center}\vspace{1ex}\noindent{\scshape Dio, solo.}\enspace\ignorespaces}{\par\vspace{2ex}}
 \newcommand{\notte}[1]{\section*{#1}}
 \newcommand{\gn}[1]{\ulcorner #1\urcorner}
 \DeclareMathOperator{\Prov}{Prov}
