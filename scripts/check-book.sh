@@ -250,6 +250,11 @@ need "colletta delle Ceneri completa nel cap. 9 (due volte)" "$CAP/09-ceneri.tex
 need "colletta delle Ceneri identica nel registro (riga 214)" "$SRC/backmatter/registro.tex" "$COLLETTA" 1
 need "unzione: prima parte della formula" "$CAP/15-sabato-santo.tex" "Per questa santa unzione e la sua piissima misericordia ti aiuti il Signore con la grazia dello Spirito Santo." 1
 need "unzione: seconda parte della formula" "$CAP/15-sabato-santo.tex" "E, liberandoti dai peccati, ti salvi e nella sua bontà ti sollevi." 1
+need "riga 214: stessa ora nel cap. 9 e nel registro (7.06)" "$CAP/09-ceneri.tex" "Le sette e sei." 1
+need "riga 214: stessa ora nel registro" "$SRC/backmatter/registro.tex" "alle 7.06 del 18 febbraio 2026" 1
+need "riga 402: la fonte nel registro è Michele, non Dio (Ernesto non sente la voce)" "$SRC/backmatter/registro.tex" "Fonte: don Michele, dal colloquio nella cappella della reposizione" 1
+check_absent "riga 214 scritta a metà con i puntini (il registro la riporta intera)" "metto i puntini"
+check_absent "refuso 'lo detto' per 'l'ho detto' o 'lo dico'" "Stanotte lo detto"
 need "unzione: imposizione delle mani in silenzio" "$CAP/15-sabato-santo.tex" "in silenzio" 1
 need "unzione: stola bianca" "$CAP/15-sabato-santo.tex" "stola bianca" 1
 need "cinque che sentono la voce a Capodanno (Lele no)" "$CAP/06-te-deum.tex" "Sono cinque persone che dicono di sentire la stessa cosa" 1
