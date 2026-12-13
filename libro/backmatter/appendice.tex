@@ -39,7 +39,7 @@ Un silenzio dei testi si ripara aggiungendo una frase: è l'incompletezza banale
 Questa sezione dà la forma esatta della finzione del libro.
 
 \begin{definizione}
-Sia \(U_t\) l'insieme degli enunciati detti o scritti su Dio, o rivolti a lui, fino all'istante \(t\), ciascuno con la sua fonte. \emph{Dio al tempo \(t\)} è la chiusura deduttiva di \(U_t\). Un \emph{canone} è un sottoinsieme \(C \subseteq U_t\) ricorsivamente assiomatizzato, che si spera coerente. Il registro di San Biagio definisce i canoni \(T_n\): logica del primo ordine più le righe \(1,\dots,n\) non barrate. (Capitoli 4 e 5.)
+Sia \(U_t\) l'insieme degli enunciati detti o scritti su Dio, o rivolti a lui, fino all'istante \(t\), ciascuno con la sua fonte. \emph{Dio al tempo \(t\)} è la chiusura deduttiva di \(U_t\). Un \emph{canone} è un sottoinsieme \(C \subseteq U_t\) ricorsivamente assiomatizzato, che si spera coerente. Il registro di San Biagio definisce i canoni \(T_n\): logica del primo ordine più le righe da 1 a \(n\) che non erano barrate quando \(n\) era l'ultima riga. Così \(T_n\) è fissata una volta per tutte, e \(G_n\) parla di lei. (Capitoli 4 e 5.)
 \end{definizione}
 
 \begin{osservazione}
@@ -142,7 +142,7 @@ Sia \(T\) coerente, ricorsivamente assiomatizzata, e contenga \(\Q\). Esiste un 
 La teoria dei naturali con \(0\), \(S\) e \(+\), senza prodotto, assiomatizzata con gli assiomi del successivo, quelli della somma e lo schema di induzione per le formule di quel linguaggio, è coerente, ricorsivamente assiomatizzata e completa; è anche decidibile. (Capitolo 9.)
 \end{teorema}
 
-Quindi \enquote{coerente, dunque incompleta} è falso. L'aritmetica di Presburger non contiene \(\Q\): le manca il prodotto. Barrare le righe 46 e 47 renderebbe il canone di nuovo candidato alla completezza, ma senza prodotto il canone non parla più dei propri numeri di Gödel.
+Quindi \enquote{coerente, dunque incompleta} è falso. L'aritmetica di Presburger non contiene \(\Q\): le manca il prodotto. Barrare le righe 46 e 47 non renderebbe completo il canone: il simbolo del prodotto resterebbe nel linguaggio senza assiomi, e il canone contiene anche le altre righe. Toglierebbe soltanto un'ipotesi, e con essa la garanzia del teorema.
 
 \section{Estensioni e progressioni}
 
@@ -181,7 +181,7 @@ Se \(T\) è coerente, ricorsivamente assiomatizzata e contiene \(\Q\), l'insieme
 \end{teorema}
 
 \begin{osservazione}
-Dalla fermata si ricava anche una forma dell'incompletezza: se \(T\) è ricorsivamente assiomatizzata, contiene \(\Q\) ed è corretta, c'è un programma che non si ferma di cui \(T\) non dimostra che non si ferma. Qui serve che \(T\) sia corretta, non solo coerente.
+Dalla fermata si ricava anche una forma dell'incompletezza. Se \(T\) è coerente, ricorsivamente assiomatizzata e contiene \(\Q\), c'è un programma che non si ferma di cui \(T\) non dimostra che non si ferma. Altrimenti, cercando insieme una dimostrazione di \enquote{si ferma} e una di \enquote{non si ferma}, si deciderebbe la fermata: \(\Q\) dimostra ogni fermata vera, e una teoria coerente non dimostra le due frasi opposte. L'argomento ingenuo, \enquote{\(T\) dimostra solo frasi vere, dunque non decide tutto}, chiede invece che \(T\) sia corretta.
 \end{osservazione}
 
 \section{Il secondo teorema}
@@ -250,7 +250,7 @@ Il primo teorema non dice che tutto è relativo, non dimostra che Dio esiste o n
 
 \section{La prova ontologica}
 
-Gödel scrisse una prova ontologica in logica modale del secondo ordine; Dana Scott ne diede una variante. Nel 2013 Benzmüller e Woltzenlogel Paleo, con dimostratori automatici, trovarono che gli assiomi della versione originale di Gödel sono incoerenti, mentre la variante di Scott non lo è; il lavoro completo è del 2016 (IJCAI). Gödel morì a Princeton il 14 gennaio 1978. (Intermezzo.)
+Gödel scrisse una prova ontologica in logica modale di ordine superiore; Dana Scott ne diede una variante. Nel 2013 Benzmüller e Woltzenlogel Paleo, con dimostratori automatici, trovarono che gli assiomi della versione originale di Gödel sono incoerenti, mentre la variante di Scott non lo è; il lavoro completo è del 2016 (IJCAI). Gödel morì a Princeton il 14 gennaio 1978. (Intermezzo.)
 
 \section{Il libro come assioma}
 
@@ -266,4 +266,4 @@ Sia \(T\) ricorsivamente assiomatizzata e contenga \(\PA\). Se \(T\) è \(\Sigma
 \(\neg\Con(T)\) è \(\Sigma_1\). Se \(T\) è \(\Sigma_1\)-corretta, \(T\) è coerente, quindi \(\neg\Con(T)\) è falso e \(T\) non lo dimostra; dunque \(T + \Con(T)\) è coerente. L'ultima frase è il Teorema~\ref{thm:g2} applicato a \(T + \Con(T)\).
 \end{proof}
 
-Nel libro la riga 731 dice \enquote{Il registro di Dio è coerente. Lo credo.} Quindi \(T_{731} = T_{730} + \Con(T_{730})\). Se \(T_{730}\) è corretta, \(T_{731}\) è coerente; ha la sua \(G_{731}\) e non dimostra \(\Con(T_{731})\). La riga 732 è vuota.
+Nel libro la riga 731 dice \enquote{Il registro di Dio fino alla riga 730 è coerente. Lo credo.} Quindi \(T_{731} = T_{730} + \Con(T_{730})\). Se \(T_{730}\) è \(\Sigma_1\)-corretta, \(T_{731}\) è coerente; ha la sua \(G_{731}\) e non dimostra \(\Con(T_{731})\). La riga 732 è vuota.
