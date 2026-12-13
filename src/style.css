@@ -675,6 +675,7 @@ p {
 
 .footer-links {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: var(--space-md);
 }
@@ -802,4 +803,18 @@ a:focus-visible,
     animation: none !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+.support-note {
+  margin-top: var(--space-md);
+  font-size: 1rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
