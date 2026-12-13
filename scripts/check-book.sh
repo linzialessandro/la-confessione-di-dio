@@ -161,6 +161,16 @@ print('OK    nessun personaggio parla due volte di fila' if not bad else '', end
 sys.exit(bad)
 PY
 
+# Glifi: il font della CI (fonts-ebgaramond) non ha greco né latino esteso aggiuntivo; nel testo solo fino a U+017F (trovato al montaggio: ω, ḥ, ṣ)
+python3 - "$SRC" <<'PY' || fail=1
+import glob, sys
+ok_extra = set('«»’‘“”…')
+bad = [(f, i, ch) for f in glob.glob(sys.argv[1] + '/**/*.tex', recursive=True) for i, l in enumerate(open(f, encoding='utf-8'), 1) for ch in l if ord(ch) > 0x17F and ch not in ok_extra]
+for f, i, ch in bad[:5]: print(f'FAIL  glifo fuori dal font della CI {ch!r} in {f}:{i} (usa la matematica o una traslitterazione semplice)')
+print('OK    nessun glifo fuori dal font della CI' if not bad else '', end='\n' if not bad else '')
+sys.exit(1 if bad else 0)
+PY
+
 # La frase che manca, anche nel PDF (sillabazione e virgolette normalizzate)
 python3 - "$TXT" <<'PY' || fail=1
 import re, sys, unicodedata
