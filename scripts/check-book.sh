@@ -296,5 +296,76 @@ else
 	bad "manca VERIFICA-BIBLIO.md (libro/backmatter/ o docs/)"
 fi
 
+# Fase 3 (swarm di lettori avversari, FINALE/swarm/DECISIONI.md): ogni classe di errore diventa un controllo
+CAP="$SRC/capitoli"
+check_absent "punto fisso: Dio non è (né era) il registro" "([Dd]io|[Ii]o|[Ii]eri|[Ss]tasera|[Oo]ggi|[Dd]omani) (sono|ero|sarò|è|era|sarà) (solo )?il registro"
+check_absent "G_214 non è 'la frase della riga 214'" "frase della riga duecentoquattordici"
+n214=$(grep -c "riga duecentoquattordici" "$CAP"/1[2-8]-*.tex | awk -F: '{s+=$2} END{print s+0}')
+[ "$n214" -eq 0 ] && ok "dopo il cap. 11 nessuno parla di T_214 come registro corrente" || bad "riga duecentoquattordici nei capp. 12-18: $n214"
+check_absent "riga 731 senza indice" "registro di Dio è coerente"
+need "riga 731 con indice (cap. 19)" "$CAP/19-cristo-re.tex" "Il registro di Dio fino alla riga settecentotrenta è coerente. Lo credo." 1
+check_absent "fermata→incompletezza: basta la coerenza" "(serve|richiede|ci vuole)[^.]{0,80}(sia corretta, non|dimostri solo frasi vere)"
+fef=$(awk 'BEGIN{RS=""} /Feferman/ && !/riflession|fiducia|bibitem/ {print FILENAME}' $(find "$SRC" -name '*.tex'))
+[ -z "$fef" ] && ok "Feferman sempre con la riflessione" || bad "Feferman senza riflessione: $fef"
+need "D2/D3 in forma interna (cap. 13)" "$CAP/13-le-palme.tex" "il registro dimostra che, se certifica" 1
+check_absent "Presburger: barrare il prodotto non completa il canone" "candidato alla completezza|per tornare complet|di nuovo complet"
+check_absent "prova ontologica: logica modale di ordine superiore" "modale del secondo ordine"
+check_absent "Löb: niente 'vero' dentro il registro" "allora questa frase è vera"
+check_absent "lavagna: ipotesi vaga" "se qualcuno è coerente"
+# Liturgia
+for f in 04-gaudete 09-ceneri 10-commissione 11-un-altro-giro 12-laetare 13-le-palme; do
+	if grep -qw "Gloria" "$CAP/$f.tex"; then bad "Gloria in Avvento/Quaresima: $f"; grep -nw Gloria "$CAP/$f.tex" | head -2; else ok "niente Gloria in $f"; fi
+done
+need "Fil 4,4 nella CEI 2008" "$CAP/04-gaudete.tex" "Siate sempre lieti nel Signore, ve lo ripeto: siate lieti." 1
+need "formula delle Ceneri (Messale)" "$CAP/09-ceneri.tex" "Ricordati, uomo, che polvere tu sei e in polvere ritornerai." 1
+need "formula di san Biagio con la chiusa trinitaria" "$CAP/08-candelora.tex" "dal mal di gola e da ogni altro male. Nel nome del Padre e del Figlio e dello Spirito Santo." 3
+check_absent "ceneri sulla fronte (in Italia si impongono sul capo)" "cenere (un po' storta )?(sulla|in) fronte|portate in fronte"
+check_absent "Cristo Re 2026 è anno A (Mt 25), non Gv 18" "regno non è di questo mondo"
+check_absent "decreto: dopo le Norme DDF 2024 il vescovo non dichiara autentiche le voci" "dichiara autentiche"
+check_absent "L'eterno riposo: 'splenda a lui'" "splenda ad esso"
+check_absent "sigillo: nessun confessore dice 'non faccio nomi'" "Non faccio nomi"
+check_absent "la curia non paga il gasolio" "lo paga la curia"
+# Continuità (anche scripts/controlli-continuita.py)
+if python3 scripts/controlli-continuita.py "$SRC" > /tmp/cc.out; then ok "controlli di continuità: $(tail -1 /tmp/cc.out)"; else bad "controlli di continuità"; cat /tmp/cc.out | head -8; fi
+check_absent "rivelazione solo al cap. 19: niente 'non credevo' prima" "che non credevo|non ci credeva\."
+check_absent "Bruno: undici lettere pubblicate, mai 'mai pubblicate'" "mai pubblicate"
+check_absent "Ernesto in pensione dal 2009" "Nel 2012 ho contato"
+check_absent "portacandele al cimitero" "lucine del portacandele si vedono"
+# Redazione
+q=$(grep -l '"' "$CAP"/*.tex || true); [ -z "$q" ] && ok "nessuna virgoletta dritta nei capitoli" || bad "virgolette dritte in: $q"
+e=$(grep -c '\.\.\.' "$CAP"/*.tex | awk -F: '{s+=$2} END{print s+0}'); [ "$e" -eq 0 ] && ok "puntini: solo …" || bad "puntini '...' : $e"
+check_absent "brioche, non cornetto" "cornett[oi]"
+check_absent "niente 'ciò' veneto" "\bciò[,.]"
+g=$(grep -n "gnocco" "$CAP"/*.tex | grep -v '\\Lele{' || true); [ -z "$g" ] && ok "'il gnocco' solo in bocca a Lele" || bad "gnocco fuori da Lele: $g"
+check_absent "ed eufonica davanti a Ernesto" "(^|[^[:alpha:]])[Ee] Ernesto"
+pied=$(cat $(ls "$CAP"/*.tex | grep -v epilogo) | grep -oE "(sta|stia|stanno|stare|stava|sto|stai) in piedi" | wc -l)
+fis=$(cat "$CAP"/*.tex | grep -oE "Stai in piedi da un'ora|Sto bene in piedi" | wc -l)
+pm=$((pied - fis)); [ "$pm" -le 12 ] && ok "'in piedi' (coerente) prima dell'epilogo: $pm ≤ 12" || bad "'in piedi' metaforico: $pm > 12"
+ls_=$(grep -o "lo stesso\." "$CAP/epilogo.tex" | wc -l); [ "$ls_" -le 2 ] && ok "epilogo: 'lo stesso.' $ls_ ≤ 2 (con l'ultima riga)" || bad "epilogo: 'lo stesso.' $ls_ volte"
+cg=$(cat "$CAP"/*.tex | grep -o "mio cognato" | wc -l); [ "$cg" -le 7 ] && ok "'mio cognato' $cg ≤ 7" || bad "'mio cognato' $cg"
+last=$(grep -v '^[[:space:]]*$' "$CAP/epilogo.tex" | tail -1)
+[ "$last" = '\Sac{Per me stai in piedi lo stesso.}' ] && ok "ultima riga del libro intatta" || bad "ultima riga cambiata: $last"
+check_absent "frase mancante: nessun frammento" "mia madre ti vedeva|io non vedevo niente|come mio padre teneva i conti"
+# Percorso: ogni A.n citato esiste, e il titolo tra parentesi è quello della sezione
+if python3 - "$SRC" <<'PY'
+import re,sys,glob
+src=sys.argv[1]
+app=open(src+'/backmatter/appendice.tex').read()
+tit=[t.lower() for t in re.findall(r'\\section\{([^}]*)\}',app)]
+bad=0
+for f in glob.glob(src+'/**/*.tex',recursive=True):
+    s=open(f).read()
+    for m in re.finditer(r'\bA\.(\d+)\b(?:\s*\(([^)]*)\))?',s):
+        n=int(m.group(1))
+        if n<1 or n>len(tit): print('A.%d non esiste (%s)'%(n,f)); bad=1; continue
+        if m.group(2):
+            w=re.sub(r'[^a-zà-ù ]','',m.group(2).lower()).split()
+            if w and w[0][:5] not in tit[n-1]: print('A.%d (%s) ma la sezione è «%s» (%s)'%(n,m.group(2),tit[n-1],f)); bad=1
+sys.exit(bad)
+PY
+then ok "rimandi A.n: esistono e hanno il titolo giusto"; else bad "rimandi A.n"; fi
+if python3 scripts/controllo-pagine.py "$PDF" > /tmp/cp.out; then ok "citazioni di pagina sul PDF: $(tail -1 /tmp/cp.out)"; else bad "citazioni di pagina"; cat /tmp/cp.out | head -5; fi
+need "chi è chi nel retro" "$SRC/main.tex" "\input{backmatter/chiechi}" 1
+
 rm -f "$TXT"
 exit $fail
