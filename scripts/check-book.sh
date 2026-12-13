@@ -232,10 +232,41 @@ for f in "$SRC"/capitoli/[0-9][0-9]-*.tex; do
 	[ "$w" -le 5200 ] && ok "lunghezza $(basename "$f"): $w" || bad "lunghezza $(basename "$f"): $w > 5200"
 done
 
-# Il sito deve dichiarare il numero di pagine vero del PDF
-for want in "Seconda edizione (2026), $pages pagine" "\"numberOfPages\": $pages,"; do
-	if grep -qF "$want" index.html; then ok "index.html: $want"; else bad "index.html non dice: $want"; fi
-done
+# Il sito deve dichiarare il numero di pagine vero del PDF: ogni numero di pagine in index.html
+# (JSON-LD numberOfPages e testo "NNN pagine") deve essere quello del PDF, e ce ne devono essere almeno due.
+site_pages=$( { grep -oE '"numberOfPages"[[:space:]]*:[[:space:]]*[0-9]+' index.html | grep -oE '[0-9]+$'; grep -oE '[0-9]+[[:space:]]+pagine' index.html | grep -oE '^[0-9]+'; } )
+n_site=$(printf '%s\n' "$site_pages" | grep -c . || true)
+wrong=$(printf '%s\n' "$site_pages" | grep -v "^$pages$" | grep . || true)
+if [ "$n_site" -ge 2 ] && [ -z "$wrong" ]; then ok "index.html: $n_site menzioni, tutte $pages pagine"; else bad "index.html: pagine dichiarate [$(echo $site_pages)] invece di $pages"; fi
+
+# Fatti verificati in fase 2 (VERIFICA-FATTI.md): ogni errore trovato diventa un controllo
+CAP="$SRC/capitoli"
+need() { # descrizione file stringa-fissa minimo
+	local n; n=$(grep -cF -- "$3" "$2" || true)
+	if [ "$n" -ge "$4" ]; then ok "$1"; else bad "$1 (trovate $n, attese >= $4)"; fi
+}
+COLLETTA='O Dio, nostro Padre, concedi al popolo cristiano di iniziare con questo digiuno un cammino di vera conversione, per affrontare vittoriosamente con le armi della penitenza il combattimento contro lo spirito del male.'
+need "colletta delle Ceneri completa nel cap. 9 (due volte)" "$CAP/09-ceneri.tex" "$COLLETTA" 2
+need "colletta delle Ceneri identica nel registro (riga 214)" "$SRC/backmatter/registro.tex" "$COLLETTA" 1
+need "unzione: prima parte della formula" "$CAP/15-sabato-santo.tex" "Per questa santa unzione e la sua piissima misericordia ti aiuti il Signore con la grazia dello Spirito Santo." 1
+need "unzione: seconda parte della formula" "$CAP/15-sabato-santo.tex" "E, liberandoti dai peccati, ti salvi e nella sua bontà ti sollevi." 1
+need "unzione: imposizione delle mani in silenzio" "$CAP/15-sabato-santo.tex" "in silenzio" 1
+need "unzione: stola bianca" "$CAP/15-sabato-santo.tex" "stola bianca" 1
+need "cinque che sentono la voce a Capodanno (Lele no)" "$CAP/06-te-deum.tex" "Sono cinque persone che dicono di sentire la stessa cosa" 1
+check_absent "formula d'unzione sbagliata ('e per la sua piissima')" "e per la sua piissima"
+if grep -qi "stola viola" "$CAP/15-sabato-santo.tex"; then bad "stola viola nell'unzione (cap. 15)"; else ok "nessuna stola viola nell'unzione"; fi
+check_absent "scuse 'a Pasqua' nel cap. 19 (fu la notte del giovedì santo)" "scusa a Pasqua"
+check_absent "Robinson datato 1950 (Q è in TMR 1953)" "Robinson[^.]{0,60}(1950|millenovecentocinquanta)"
+check_absent "capelli 'al centimetro' (sono per centimetro quadrato)" "capelli al centimetro"
+need "capelli per centimetro quadrato (cap. 9)" "$CAP/09-ceneri.tex" "per centimetro quadrato" 1
+check_absent "Karim che dice 'diciamo lo stesso'" "diciamo lo stesso"
+check_absent "anno della prima edizione inventato" "pubblicata nel 2025|prima edizione[^.]{0,30}(2025|duemilaventicinque)"
+check_absent "irreperibili contati diversamente da undici" "(quattro|cinque|sei|sette|otto|nove|dieci|dodici) irreperibili"
+check_absent "qualcuno che dice di aver sentito 'davvero' la voce (Lele mentiva)" "l'ho sentit[oa] davvero"
+check_absent "Morgenstern citato come parole testuali" "Morgenstern[^.]{0,80}(disse|scrisse): «"
+# Due battute sulla stessa riga: un comando di personaggio a metà riga è un errore di montaggio
+mid=$(grep -rnE --include='*.tex' '[^[:space:]]\\(Prete|Sac|Dio|Voce|Giulia|Bruno|Irene|Lele|Nando|Lidia|Matilde|Aldo|Vescovo)\{' "$CAP" | grep -v '^[^:]*:[0-9]*:%' || true)
+[ -z "$mid" ] && ok "nessuna battuta incollata a metà riga" || { bad "battute a metà riga"; echo "$mid" | head -3; }
 
 # Indice: sei parti, ognuna una volta sola
 np=$(grep -c '{part}' libro/.build/main.toc 2>/dev/null || echo 0)
