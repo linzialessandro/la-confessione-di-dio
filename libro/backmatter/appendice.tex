@@ -1,0 +1,269 @@
+\chapter*{Appendice tecnica}
+\addcontentsline{toc}{chapter}{Appendice tecnica}
+\markboth{Appendice tecnica}{}
+\setcounter{section}{0}
+\renewcommand{\thesection}{A.\arabic{section}}
+
+Questa appendice enuncia con precisione i risultati usati nel dialogo, nell'ordine in cui compaiono. Ogni voce rimanda al capitolo. Le dimostrazioni complete sono nei manuali della bibliografia, in particolare Smith (2013) e Boolos, Burgess e Jeffrey (2007). Qui diamo le idee.
+
+Tre ipotesi tornano sempre. Una teoria \(T\) è \emph{coerente}; è \emph{ricorsivamente assiomatizzata}; \emph{contiene} \(\Q\), cioè dimostra i sette assiomi dell'aritmetica di Robinson. Per il secondo teorema serve in più un po' di induzione: \(\PA\) basta, e bastano frammenti molto più deboli. Quando un personaggio salta un'ipotesi, un altro lo corregge; qui le scriviamo tutte.
+
+\section{Teorie e dimostrazioni}
+
+Fissiamo il linguaggio del primo ordine dell'aritmetica \(\mathcal{L}_A\): la costante \(0\), il successivo \(S\), la somma \(+\) e il prodotto \(\cdot\). Il numerale \(\overline{n}\) è il termine \(S\cdots S0\) con \(n\) simboli \(S\).
+
+\begin{definizione}[Teoria, dimostrazione]
+Una \emph{teoria} \(T\) è un insieme di enunciati, gli assiomi. Una \emph{dimostrazione} in \(T\) è una lista finita di formule, ognuna delle quali è un assioma logico, un assioma di \(T\), o segue dalle precedenti con una regola d'inferenza. Scriviamo \(T \vdash \varphi\) se esiste una dimostrazione che finisce con \(\varphi\). Se gli assiomi si riconoscono meccanicamente, controllare una dimostrazione data è meccanico. (Capitolo 1.)
+\end{definizione}
+
+\section{Metateoria e invariante}
+
+\begin{osservazione}[Il gioco delle S]
+Partiamo da \(0 = 0\) con la sola regola \enquote{da \(x = y\) passa a \(Sx = Sy\)}. Ogni frase ottenuta ha lo stesso numero di \(S\) a sinistra e a destra, perché la frase iniziale ce l'ha e la regola aggiunge una \(S\) per parte. Quindi \(S0 = 0\) non si ottiene. Il ragionamento non è una mossa del gioco: è un teorema \emph{sul} gioco, dimostrato fuori, nella metateoria. (Capitolo 2.)
+\end{osservazione}
+
+\section{Completezza, coerenza, esplosione}
+
+\begin{definizione}
+\(T\) è \emph{completa} se per ogni enunciato \(\varphi\) del suo linguaggio vale \(T \vdash \varphi\) oppure \(T \vdash \neg\varphi\). \(T\) è \emph{coerente} se non esiste \(\varphi\) con \(T \vdash \varphi\) e \(T \vdash \neg\varphi\). (Capitoli 3 e 4.)
+\end{definizione}
+
+\begin{osservazione}[Esplosione]
+Nel calcolo classico, da \(\varphi\) e \(\neg\varphi\) si dimostra ogni \(\psi\). Quindi \(T\) è coerente se e solo se esiste almeno un enunciato che \(T\) non dimostra. (Capitolo 4.)
+\end{osservazione}
+
+Un silenzio dei testi si ripara aggiungendo una frase: è l'incompletezza banale del capitolo 3. Il programma di Hilbert chiedeva una teoria completa per la matematica e una dimostrazione della sua coerenza con mezzi finitari. Gödel annunciò il primo teorema a Königsberg il 7 settembre 1930; l'8 settembre Hilbert, nella stessa città, chiuse il suo discorso alla radio con \enquote{Wir müssen wissen. Wir werden wissen} (Dawson 1997).
+
+\section{Il tutto e i canoni}
+
+Questa sezione dà la forma esatta della finzione del libro.
+
+\begin{definizione}
+Sia \(U_t\) l'insieme degli enunciati detti o scritti su Dio, o rivolti a lui, fino all'istante \(t\), ciascuno con la sua fonte. \emph{Dio al tempo \(t\)} è la chiusura deduttiva di \(U_t\). Un \emph{canone} è un sottoinsieme \(C \subseteq U_t\) ricorsivamente assiomatizzato, che si spera coerente. Il registro di San Biagio definisce i canoni \(T_n\): logica del primo ordine più le righe da 1 a \(n\) che non erano barrate quando \(n\) era l'ultima riga. Così \(T_n\) è fissata una volta per tutte, e \(G_n\) parla di lei. (Capitoli 4 e 5.)
+\end{definizione}
+
+\begin{osservazione}
+\(U_t\) contiene un enunciato e la sua negazione, per esempio \enquote{Dio esiste} e \enquote{Dio non esiste}. Per l'esplosione la sua chiusura è l'insieme di tutti gli enunciati: preso intero, Dio dimostra tutto e non distingue niente. I teoremi che seguono si applicano a ciascun canone coerente che soddisfa le ipotesi, non al tutto. Ogni frase nuova cambia \(U_t\): Dio al tempo \(t'\) è un altro.
+\end{osservazione}
+
+Le frasi del registro sono in italiano parlato. Trattarle come enunciati di un linguaggio formale è un'idealizzazione: il libro la assume una volta per tutte, come assume che le righe di aritmetica dicano esattamente gli assiomi di \(\Q\) e lo schema di induzione.
+
+\begin{definizione}[Assiomatizzazione ricorsiva]
+\(T\) è \emph{ricorsivamente assiomatizzata} se l'insieme dei numeri di Gödel dei suoi assiomi è decidibile: una procedura che termina sempre dice se un enunciato è un assioma. È la sesta regola del registro. (Capitoli 5 e 7.)
+\end{definizione}
+
+\section{L'aritmetica di Robinson}
+
+\begin{definizione}[Robinson]
+\(\Q\) ha sette assiomi, con le variabili quantificate universalmente:
+\begin{align*}
+&S x \neq 0, && S x = S y \rightarrow x = y, && x \neq 0 \rightarrow \exists y\,(x = S y),\\
+&x + 0 = x, && x + S y = S(x + y), && x \cdot 0 = 0,\\
+&x \cdot S y = (x \cdot y) + x.
+\end{align*}
+Non ha l'induzione. Nel registro sono le righe 41--47. (Capitolo 6; Tarski, Mostowski e Robinson 1953.)
+\end{definizione}
+
+\begin{teorema}[Completezza \(\Sigma_1\) di \(\Q\)]
+\(\Q\) dimostra ogni enunciato \(\Sigma_1\) vero, in particolare ogni uguaglianza tra numerali vera, come \(\overline{2} + \overline{3} = \overline{5}\), e la negazione di ogni uguaglianza falsa. (Capitolo 6.)
+\end{teorema}
+
+\begin{osservazione}
+\(\Q\) non dimostra \(\forall x\,\forall y\,(x + y = y + x)\): esiste un modello di \(\Q\) in cui la somma non è commutativa. \(\Q\) sa ogni caso, non la regola generale. (Capitolo 6.)
+\end{osservazione}
+
+\section{Numerazione di Gödel e dimostrabilità}
+
+A ogni simbolo, formula e lista di formule si associa un numero naturale, con una codifica iniettiva, calcolabile e decodificabile. Esempio del capitolo 7: con \(0 \mapsto 1\), \(= \mapsto 2\), \(S \mapsto 3\), la stringa \enquote{\(0=0\)} ha codici \(1,2,1\) e numero \(2^1 \cdot 3^2 \cdot 5^1 = 90\). Per l'unicità della scomposizione in primi da \(90\) si torna alla stringa. Scriviamo \(\gn{\varphi}\) per il numerale del numero di Gödel di \(\varphi\). Il numero di riga del registro dice \emph{quando} una frase è stata scritta nel canone; il numero di Gödel dice \emph{com'è fatta}.
+
+\begin{teorema}[Rappresentabilità]
+Ogni relazione decidibile \(R \subseteq \mathbb{N}^k\) è rappresentabile in \(\Q\): esiste \(\rho(x_1,\dots,x_k)\) tale che \(\Q \vdash \rho(\overline{n_1},\dots,\overline{n_k})\) se \(R(n_1,\dots,n_k)\), e \(\Q \vdash \neg\rho(\overline{n_1},\dots,\overline{n_k})\) altrimenti.
+\end{teorema}
+
+Sia \(T\) ricorsivamente assiomatizzata. La relazione \enquote{\(m\) è il numero di una dimostrazione in \(T\) dell'enunciato di numero \(n\)} è decidibile; la rappresentiamo con \(\mathrm{Dim}_T(x,y)\). Poniamo
+\[
+\Prov_T(y) \coloneqq \exists x\, \mathrm{Dim}_T(x,y), \qquad \Con(T) \coloneqq \neg\Prov_T(\gn{0 = S0}).
+\]
+
+\begin{osservazione}[\(\Prov_T\) è \(\Sigma_1\)]
+\(\Prov_T\) è un esistenziale seguito da una relazione decidibile: è una formula \(\Sigma_1\). L'insieme dei teoremi di \(T\) è quindi semidecidibile: una ricerca che prova tutte le liste in ordine si ferma se trova una dimostrazione, e può non fermarsi mai se non ce n'è. Decidibile è la relazione di dimostrazione, non la dimostrabilità. (Capitolo 7.)
+\end{osservazione}
+
+\begin{osservazione}[L'ipotesi di assiomatizzazione serve]
+La teoria \(\mathrm{Th}(\mathbb{N})\), formata da tutti gli enunciati di \(\mathcal{L}_A\) veri nei naturali, è coerente, completa e contiene \(\Q\). Per il primo teorema non è ricorsivamente assiomatizzabile: nessuna procedura ne riconosce gli assiomi. (Capitolo 7.)
+\end{osservazione}
+
+\section{Diagonale e lemma diagonale}
+
+\begin{teorema}[Cantor]
+Nessuna lista numerata \(s_0, s_1, s_2, \dots\) contiene tutte le successioni infinite di 0 e 1: la successione che al posto \(n\) cambia la cifra \(n\)-esima di \(s_n\) non è nella lista. (Capitolo 8.)
+\end{teorema}
+
+\begin{lemma}[Lemma diagonale]\label{lem:diag}
+Sia \(T\) una teoria che contiene \(\Q\). Per ogni formula \(\varphi(x)\) con la sola variabile libera \(x\) esiste un enunciato \(\delta\) tale che \(T \vdash \delta \leftrightarrow \varphi(\gn{\delta})\). (Capitolo 8.)
+\end{lemma}
+
+\begin{proof}[Idea]
+La funzione che manda il numero di una formula \(\psi(x)\) nel numero di \(\psi(\gn{\psi})\) è calcolabile, quindi rappresentabile da \(\sigma(x,y)\). Si pone \(\psi(x) \coloneqq \exists y\,(\sigma(x,y) \wedge \varphi(y))\) e \(\delta \coloneqq \psi(\gn{\psi})\). È la ricetta del capitolo 8: scrivi due volte, la seconda tra virgolette.
+\end{proof}
+
+Il lemma non dice che \(\delta\) è vero. \enquote{Io dico sempre bugie}, detto da chi qualche volta dice il vero, è soltanto falso. Il mentitore, \enquote{questa frase è falsa}, porta al teorema di Tarski (A.13), non a Gödel.
+
+\section{Il primo teorema}
+
+\begin{definizione}[\(\omega\)-coerenza]
+\(T\) è \(\omega\)-\emph{coerente} se non esiste \(\varphi(x)\) con \(T \vdash \exists x\, \varphi(x)\) e, per ogni \(n\), \(T \vdash \neg\varphi(\overline{n})\). Ogni teoria \(\omega\)-coerente è coerente; il contrario è falso (A.11). Nel capitolo 9 è l'irreperibile: l'anagrafe certifica che un residente esiste e, casa per casa, certifica che non è lì.
+\end{definizione}
+
+\begin{teorema}[Gödel, 1931]\label{thm:g1}
+Sia \(T\) ricorsivamente assiomatizzata e contenga \(\Q\). Sia \(G_T\) un enunciato con \(\Q \vdash G_T \leftrightarrow \neg\Prov_T(\gn{G_T})\), che esiste per il Lemma~\ref{lem:diag}.
+\begin{enumerate}[label=(\alph*)]
+\item Se \(T\) è coerente, allora \(T \nvdash G_T\).
+\item Se \(T\) è \(\omega\)-coerente, allora \(T \nvdash \neg G_T\).
+\end{enumerate}
+(Capitolo 9.)
+\end{teorema}
+
+\begin{proof}[Idea]
+(a) Se \(m\) è il numero di una dimostrazione di \(G_T\), per la rappresentabilità \(T \vdash \mathrm{Dim}_T(\overline{m},\gn{G_T})\), quindi \(T \vdash \Prov_T(\gn{G_T})\) e, con l'equivalenza, \(T \vdash \neg G_T\): \(T\) sarebbe incoerente. (b) Per (a), nessun \(m\) è il numero di una dimostrazione di \(G_T\), quindi \(T \vdash \neg\mathrm{Dim}_T(\overline{m},\gn{G_T})\) per ogni \(m\). Se fosse \(T \vdash \neg G_T\), sarebbe \(T \vdash \exists x\,\mathrm{Dim}_T(x,\gn{G_T})\), contro l'\(\omega\)-coerenza.
+\end{proof}
+
+\begin{corollario}[Verità di \(G_T\)]
+Se \(T\) è coerente, \(G_T\) è vero nei naturali. Infatti l'equivalenza è dimostrata in \(\Q\), che è vera nei naturali, quindi l'equivalenza è vera; e \(\neg\Prov_T(\gn{G_T})\) è vera per (a). Il corollario si dimostra da fuori, con l'ipotesi \enquote{se \(T\) è coerente}.
+\end{corollario}
+
+\begin{teorema}[Rosser, 1936]
+Sia \(T\) coerente, ricorsivamente assiomatizzata, e contenga \(\Q\). Esiste un enunciato \(R_T\) tale che \(T \nvdash R_T\) e \(T \nvdash \neg R_T\). In particolare \(T\) è incompleta. (Capitolo 9.)
+\end{teorema}
+
+\(R_T\) dice, in sostanza: \enquote{per ogni dimostrazione di me ce n'è una più corta della mia negazione}. Nel capitolo 9 è il numero di protocollo: conta chi arriva prima. Rosser toglie l'\(\omega\)-coerenza; non toglie le altre due ipotesi.
+
+\begin{teorema}[Presburger, 1929]
+La teoria dei naturali con \(0\), \(S\) e \(+\), senza prodotto, assiomatizzata con gli assiomi del successivo, quelli della somma e lo schema di induzione per le formule di quel linguaggio, è coerente, ricorsivamente assiomatizzata e completa; è anche decidibile. (Capitolo 9.)
+\end{teorema}
+
+Quindi \enquote{coerente, dunque incompleta} è falso. L'aritmetica di Presburger non contiene \(\Q\): le manca il prodotto. Barrare le righe 46 e 47 non renderebbe completo il canone: il simbolo del prodotto resterebbe nel linguaggio senza assiomi, e il canone contiene anche le altre righe. Toglierebbe soltanto un'ipotesi, e con essa la garanzia del teorema.
+
+\section{Estensioni e progressioni}
+
+\begin{osservazione}[Induzione]
+\(\PA\) è \(\Q\) più lo schema di induzione: per ogni formula \(\varphi(x,\vec{y})\), l'assioma \(\varphi(0) \wedge \forall x\,(\varphi(x) \rightarrow \varphi(Sx)) \rightarrow \forall x\,\varphi(x)\). Gli assiomi sono infiniti, ma una procedura li riconosce: \(\PA\) è ricorsivamente assiomatizzata. Nel registro è la riga 120. (Capitolo 11.)
+\end{osservazione}
+
+\begin{teorema}[Aggiungere la frase di Gödel]
+Sia \(T\) ricorsivamente assiomatizzata e contenga \(\Q\).
+\begin{enumerate}[label=(\alph*)]
+\item Se \(T\) è \(\omega\)-coerente, \(T + G_T\) è coerente. Basta anche che \(T\) sia \(\Sigma_1\)-corretta, cioè che ogni enunciato \(\Sigma_1\) dimostrato da \(T\) sia vero.
+\item Se \(T\) è soltanto coerente, \(T + G_T\) può essere incoerente.
+\item Se \(T\) è coerente, \(T + R_T\) e \(T + \neg R_T\) sono entrambe coerenti.
+\end{enumerate}
+In ogni caso, se la teoria nuova è coerente, è ancora ricorsivamente assiomatizzata, contiene \(\Q\) e ha la sua frase di Gödel. (Capitolo 11.)
+\end{teorema}
+
+\begin{proof}[Idea]
+(a) \(T + G_T\) è incoerente se e solo se \(T \vdash \neg G_T\), escluso dal Teorema~\ref{thm:g1}(b). Con la sola \(\Sigma_1\)-correttezza: \(\neg G_T\) equivale in \(\Q\) a \(\Prov_T(\gn{G_T})\), che è \(\Sigma_1\) e falso. (b) Controesempio: se \(\PA\) è coerente, \(T = \PA + \neg\Con(\PA)\) è coerente (A.11). In \(\PA\) si dimostra \(G_T \leftrightarrow \Con(T)\), e \(T\) dimostra \(\neg\Con(\PA)\), quindi \(\neg\Con(T)\), quindi \(\neg G_T\). Eppure \(G_T\) è vero, perché \(T\) è coerente. (c) Per il teorema di Rosser \(T\) non dimostra né \(R_T\) né \(\neg R_T\).
+\end{proof}
+
+Nel libro: \(T_{215} = T_{214} + G_{214}\) è coerente se \(T_{214}\) è \(\omega\)-coerente, e ha la sua \(G_{215}\).
+
+\begin{osservazione}[Turing, 1939; Feferman, 1962]
+Iterando l'aggiunta lungo gli ordinali, con notazioni per gli ordinali costruttivi, si ottengono progressioni di teorie. Lungo ogni cammino che una procedura sa percorrere la progressione resta incompleta. Turing (1939) mostrò che, scegliendo il cammino, le progressioni costruite con gli enunciati di coerenza dimostrano ogni enunciato vero della forma \enquote{per ogni \(x\), \(\varphi(x)\)} con \(\varphi\) decidibile. Feferman (1962) mostrò che, con il principio di riflessione uniforme al posto della coerenza, una progressione dimostra lungo un cammino opportuno ogni verità aritmetica. Nessuna procedura fa quella scelta del cammino. (Capitolo 11.)
+\end{osservazione}
+
+\section{Il problema della fermata}
+
+\begin{teorema}[Turing, 1936]
+Non esiste un programma che, dato un programma \(M\) e un ingresso \(w\), decida se \(M\) si ferma su \(w\). Per singoli \(M\) e \(w\) la risposta si può sapere. (Capitolo 12.)
+\end{teorema}
+
+\begin{teorema}[Indecidibilità dei teoremi]
+Se \(T\) è coerente, ricorsivamente assiomatizzata e contiene \(\Q\), l'insieme dei teoremi di \(T\) non è decidibile. (Capitolo 12; Tarski, Mostowski e Robinson 1953.)
+\end{teorema}
+
+\begin{osservazione}
+Dalla fermata si ricava anche una forma dell'incompletezza. Se \(T\) è coerente, ricorsivamente assiomatizzata e contiene \(\Q\), c'è un programma che non si ferma di cui \(T\) non dimostra che non si ferma. Altrimenti, cercando insieme una dimostrazione di \enquote{si ferma} e una di \enquote{non si ferma}, si deciderebbe la fermata: \(\Q\) dimostra ogni fermata vera, e una teoria coerente non dimostra le due frasi opposte. L'argomento ingenuo, \enquote{\(T\) dimostra solo frasi vere, dunque non decide tutto}, chiede invece che \(T\) sia corretta.
+\end{osservazione}
+
+\section{Il secondo teorema}
+
+\begin{definizione}[Condizioni di derivabilità]
+Scriviamo \(\Box\varphi\) per \(\Prov_T(\gn{\varphi})\). Per ogni \(\varphi,\psi\):
+\begin{enumerate}[label=(D\arabic*)]
+\item se \(T \vdash \varphi\), allora \(T \vdash \Box\varphi\);
+\item \(T \vdash \Box(\varphi \rightarrow \psi) \rightarrow (\Box\varphi \rightarrow \Box\psi)\);
+\item \(T \vdash \Box\varphi \rightarrow \Box\Box\varphi\).
+\end{enumerate}
+Valgono se \(T\) contiene \(\PA\), o frammenti più deboli con induzione, e \(\Prov_T\) è costruito nel modo naturale. Nel capitolo 13 sono le tre regole d'ufficio.
+\end{definizione}
+
+\begin{teorema}[Gödel, 1931]\label{thm:g2}
+Sia \(T\) coerente, ricorsivamente assiomatizzata, e contenga \(\PA\), con \(\Prov_T\) costruito nel modo naturale. Allora \(T \nvdash \Con(T)\). (Capitolo 13.)
+\end{teorema}
+
+\begin{proof}[Idea]
+Con (D1)--(D3) si formalizza in \(T\) la parte (a) del Teorema~\ref{thm:g1}: \(T \vdash \Con(T) \rightarrow G_T\). Se \(T \vdash \Con(T)\), allora \(T \vdash G_T\), contro la parte (a).
+\end{proof}
+
+Nel registro le ipotesi valgono dalla riga 120 in poi, quando il canone contiene l'induzione.
+
+\begin{osservazione}\label{oss:omega}
+Se \(T\) è come nel Teorema~\ref{thm:g2}, \(T + \neg\Con(T)\) è coerente: altrimenti \(T \vdash \Con(T)\). Ma \(T + \neg\Con(T)\) non è \(\omega\)-coerente: dimostra \(\exists x\,\mathrm{Dim}_T(x,\gn{0=S0})\) e, per ogni \(m\), \(\neg\mathrm{Dim}_T(\overline{m},\gn{0=S0})\). È il Dio che confessa un peccato che non ha commesso. (Capitolo 13.)
+\end{osservazione}
+
+\begin{osservazione}[Gentzen, 1936]
+La coerenza di \(\PA\) si dimostra in una teoria debole più l'induzione transfinita fino all'ordinale \(\varepsilon_0\), che \(\PA\) non dimostra. La fiducia si sposta su un altro principio; non sparisce. (Capitolo 13.)
+\end{osservazione}
+
+\section{Modelli}
+
+\begin{teorema}[Correttezza del calcolo]
+Se una teoria ha un modello, è coerente. Per il teorema di completezza di Gödel (1930) vale anche il contrario, per le teorie del primo ordine. (Capitolo 14.)
+\end{teorema}
+
+Una vita vissuta secondo un canone non è un modello in senso tecnico: è una testimonianza, non una dimostrazione.
+
+\section{Tarski}
+
+\begin{teorema}[Tarski]
+Sia \(T\) coerente e contenga \(\Q\). Non esiste una formula \(V(x)\) del linguaggio di \(T\) tale che, per ogni enunciato \(\varphi\), \(T \vdash V(\gn{\varphi}) \leftrightarrow \varphi\). In particolare l'insieme dei numeri degli enunciati veri nei naturali non è definibile in \(\mathcal{L}_A\). (Capitolo 14.)
+\end{teorema}
+
+\begin{proof}[Idea]
+Il Lemma~\ref{lem:diag} applicato a \(\neg V(x)\) dà \(L\) con \(T \vdash L \leftrightarrow \neg V(\gn{L})\). Con \(T \vdash V(\gn{L}) \leftrightarrow L\) si ottiene \(T \vdash L \leftrightarrow \neg L\), quindi \(T\) è incoerente.
+\end{proof}
+
+La verità delle frasi di un linguaggio si definisce in un linguaggio più grande. Per questo don Michele può dire \enquote{\(G\) è vera} solo da fuori, e solo con \enquote{se il registro è coerente}.
+
+\section{Löb}
+
+\begin{teorema}[Löb, 1955]
+Sia \(T\) come nel Teorema~\ref{thm:g2}. Per ogni enunciato \(P\), se \(T \vdash \Box P \rightarrow P\), allora \(T \vdash P\). (Capitolo 16.)
+\end{teorema}
+
+\begin{corollario}
+Con \(P\) uguale a \(0 = S0\): \(\Box(0=S0) \rightarrow 0 = S0\) equivale in \(T\) a \(\Con(T)\), e si riottiene il secondo teorema. Una teoria coerente non dimostra \(\Box P \rightarrow P\) per ogni \(P\): chi garantisce per sé su tutto dimostra tutto. Löb rispondeva a una domanda di Leon Henkin. (Capitolo 16.)
+\end{corollario}
+
+\section{Usi sbagliati}
+
+Il primo teorema non dice che tutto è relativo, non dimostra che Dio esiste o non esiste, non dimostra che la mente supera le macchine. Lucas (1961) e Penrose (1989) hanno sostenuto il contrario; l'argomento suppone che sappiamo di essere coerenti e quale sistema formale siamo. Franzén (2005) discute questi usi uno per uno. (Capitolo 17.)
+
+\section{La prova ontologica}
+
+Gödel scrisse una prova ontologica in logica modale di ordine superiore; Dana Scott ne diede una variante. Nel 2013 Benzmüller e Woltzenlogel Paleo, con dimostratori automatici, trovarono che gli assiomi della versione originale di Gödel sono incoerenti, mentre la variante di Scott non lo è; il lavoro completo è del 2016 (IJCAI). Gödel morì a Princeton il 14 gennaio 1978. (Intermezzo.)
+
+\section{Il libro come assioma}
+
+\begin{osservazione}
+Aggiungere un numero finito di enunciati a una teoria ricorsivamente assiomatizzata dà una teoria ricorsivamente assiomatizzata. Se è coerente e contiene \(\Q\), è incompleta. (Capitolo 19.)
+\end{osservazione}
+
+\begin{teorema}[Aggiungere la propria coerenza]
+Sia \(T\) ricorsivamente assiomatizzata e contenga \(\PA\). Se \(T\) è \(\Sigma_1\)-corretta, \(T + \Con(T)\) è coerente. La sola coerenza di \(T\) non basta: con \(T = \PA + \neg\Con(\PA)\), \(T\) dimostra \(\neg\Con(T)\). In ogni caso, se \(T + \Con(T)\) è coerente, non dimostra la propria coerenza. (Capitolo 19.)
+\end{teorema}
+
+\begin{proof}[Idea]
+\(\neg\Con(T)\) è \(\Sigma_1\). Se \(T\) è \(\Sigma_1\)-corretta, \(T\) è coerente, quindi \(\neg\Con(T)\) è falso e \(T\) non lo dimostra; dunque \(T + \Con(T)\) è coerente. L'ultima frase è il Teorema~\ref{thm:g2} applicato a \(T + \Con(T)\).
+\end{proof}
+
+Nel libro la riga 731 dice \enquote{Il registro di Dio fino alla riga 730 è coerente. Lo credo.} Quindi \(T_{731} = T_{730} + \Con(T_{730})\). Se \(T_{730}\) è \(\Sigma_1\)-corretta, \(T_{731}\) è coerente; ha la sua \(G_{731}\) e non dimostra \(\Con(T_{731})\). La riga 732 è vuota.
