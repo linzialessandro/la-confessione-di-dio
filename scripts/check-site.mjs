@@ -195,6 +195,26 @@ with zipfile.ZipFile(epub) as z:
   fail(`EPUB validation failed: ${e.message}`);
 }
 
+
+// 7. EPUB reproducibility: rebuilding the book formats twice must give byte-identical EPUBs,
+//    and the EPUB committed in HEAD must match what the current sources generate.
+try {
+  const epubPublic = path.join(ROOT, 'public', 'assets', 'la-confessione-di-dio.epub');
+  const shaBuf = (b) => execFileSync('sha256sum', [], { input: b, encoding: 'utf8' }).split(' ')[0];
+  const sha = (f) => shaBuf(fs.readFileSync(f));
+  execFileSync('node', [path.join(ROOT, 'scripts', 'build-book-formats.mjs')], { cwd: ROOT, stdio: 'ignore' });
+  const first = sha(epubPublic);
+  execFileSync('node', [path.join(ROOT, 'scripts', 'build-book-formats.mjs')], { cwd: ROOT, stdio: 'ignore' });
+  const second = sha(epubPublic);
+  if (first !== second) fail(`EPUB is not reproducible: two builds differ (${first.slice(0, 12)} vs ${second.slice(0, 12)})`);
+  else ok(`EPUB reproducible: two builds give identical bytes (${first.slice(0, 12)})`);
+  const inHead = shaBuf(execFileSync('git', ['show', 'HEAD:public/assets/la-confessione-di-dio.epub'], { cwd: ROOT, maxBuffer: 64 * 1024 * 1024 }));
+  if (inHead !== second) fail('EPUB committed in HEAD differs from a fresh build; run npm run build:book and commit public/assets/la-confessione-di-dio.epub');
+  else ok('EPUB committed in HEAD matches the current sources');
+} catch (e) {
+  fail(`EPUB reproducibility check failed: ${e.message}`);
+}
+
 if (failures > 0) {
   console.error(`\nFAILED: ${failures} check(s) failed.`);
   process.exit(1);

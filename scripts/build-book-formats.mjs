@@ -1101,16 +1101,29 @@ hr.scene-break { border: 0; border-top: 1px solid #999; width: 3em; margin: 1.2e
     '-c',
     `
 import os, zipfile
+from datetime import datetime, timezone
 root = '${tmpDir}'
 out = '${outEpub}'
+# Deterministic archive: fixed entry timestamps (SOURCE_DATE_EPOCH if set, else 2026-12-18T12:00:00Z,
+# the dcterms:modified value) and fixed permissions, so identical sources give identical bytes.
+epoch = int(os.environ.get('SOURCE_DATE_EPOCH') or '1797595200')
+stamp_utc = datetime.fromtimestamp(max(epoch, 315532800), timezone.utc)  # ZIP dates start in 1980
+stamp = stamp_utc.timetuple()[:6]
+def add(zf, full, rel, compress):
+    info = zipfile.ZipInfo(rel, date_time=stamp)
+    info.compress_type = compress
+    info.create_system = 3
+    info.external_attr = 0o100644 << 16
+    with open(full, 'rb') as f:
+        zf.writestr(info, f.read(), compress_type=compress)
 with zipfile.ZipFile(out, 'w') as zf:
-    zf.write(os.path.join(root, 'mimetype'), 'mimetype', compress_type=zipfile.ZIP_STORED)
+    add(zf, os.path.join(root, 'mimetype'), 'mimetype', zipfile.ZIP_STORED)
     for folder, _, files in sorted(os.walk(root)):
         for fn in sorted(files):
             full = os.path.join(folder, fn)
             rel = os.path.relpath(full, root)
             if rel == 'mimetype': continue
-            zf.write(full, rel, compress_type=zipfile.ZIP_DEFLATED)
+            add(zf, full, rel, zipfile.ZIP_DEFLATED)
 `,
   ]);
 
