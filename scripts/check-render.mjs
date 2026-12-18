@@ -8,7 +8,8 @@
  *    a riposo, al passaggio del mouse, con il focus, durante il tocco (:active) e da visitato;
  *  - ogni link e pulsante che riceve il focus da tastiera mostra un indicatore di focus;
  *  - la pagina non scorre in orizzontale;
- *  - nessun errore JavaScript né errore nella console.
+ *  - nessun errore JavaScript né errore nella console;
+ *  - nessuna richiesta a domini di terze parti al caricamento (privacy: niente CDN, Google Fonts, analytics, YouTube prima del clic).
  *
  * Come funziona: gli stati hover/focus/active/visited sono forzati con il protocollo DevTools
  * (CSS.forcePseudoState), senza mouse né attese. Il colore dei link visitati non si legge da
@@ -197,6 +198,8 @@ async function checkPage(page, cdp, url, rel, theme, problems, stats) {
   const onConsole = (m) => {
     if (m.type() !== 'error') return;
     const t = m.text();
+    // Chrome chiede /favicon.ico alla radice del dominio, fuori dal percorso del progetto: 404 atteso solo qui
+    if (/status of 404/.test(t) && /\/favicon\.ico$/.test(m.location().url || '')) return;
     // la 404 risponde con stato 404: il messaggio di rete del browser è atteso
     if (rel === 'pagina-inesistente-per-404' && /status of 404/.test(t)) return;
     consoleErrors.push(t);
@@ -204,9 +207,16 @@ async function checkPage(page, cdp, url, rel, theme, problems, stats) {
   const onError = (e) => consoleErrors.push(e.message);
   page.on('console', onConsole);
   page.on('pageerror', onError);
+  const thirdParty = new Set();
+  const origin = new URL(url).origin;
+  const onRequest = (r) => { const u = r.url(); if (/^(data|blob|about):/.test(u)) return; if (new URL(u).origin !== origin) thirdParty.add(new URL(u).host); };
+  page.on('request', onRequest);
   try {
     await page.goto(url, { waitUntil: 'load' });
     await page.evaluate(() => document.fonts.ready);
+    // scorre fino in fondo: anche le risorse lazy (miniature) devono restare sul nostro dominio
+    await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 30)); } window.scrollTo(0, 0); });
+    await page.waitForLoadState('networkidle');
     await page.evaluate(installHelpers);
 
     const size = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
@@ -256,7 +266,21 @@ async function checkPage(page, cdp, url, rel, theme, problems, stats) {
             stats.checks++;
             // getComputedStyle non rivela il colore :visited: si confrontano i pixel con lo stato a riposo.
             // Se l'aspetto non cambia, vale il contrasto già misurato a riposo.
-            const ref = state === 'visitato' ? restShot : (hoverShot || restShot);
+            let ref = state === 'visitato' ? restShot : (hoverShot || restShot);
+            if (buf.equals(ref)) continue;
+            // uno screenshot può differire per un fotogramma non ancora ridipinto: si ripete il confronto una volta
+            await page.waitForTimeout(150);
+            try {
+              if (state === 'visitato') {
+                await cdp.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: [] });
+                ref = await it.h.screenshot({ timeout: 5000, animations: 'disabled' });
+              } else {
+                await cdp.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: ['hover'] });
+                ref = await it.h.screenshot({ timeout: 5000, animations: 'disabled' });
+              }
+              await cdp.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: pseudo });
+              buf = await it.h.screenshot({ timeout: 5000, animations: 'disabled' });
+            } catch { /* si valuta quello che c'è */ }
             if (buf.equals(ref)) continue;
             const px = await page.evaluate((b64) => window.__cr.pixels(b64), buf.toString('base64'));
             if (px.contrast < MIN_CONTRAST) note(who + ' [' + state + ']: contrasto sui pixel ' + px.contrast + ':1 (' + px.fg + ' su ' + px.bg + ')');
@@ -281,7 +305,9 @@ async function checkPage(page, cdp, url, rel, theme, problems, stats) {
     page.off('console', onConsole);
     page.off('pageerror', onError);
   }
+  page.off('request', onRequest);
   for (const e of consoleErrors) note(rel + ': errore nella console: ' + e.slice(0, 160));
+  for (const h of thirdParty) note(rel + ': richiesta a terze parti al caricamento: ' + h);
 }
 
 const pages = walk(DIST).filter((f) => f.endsWith('.html')).map((f) => path.relative(DIST, f).split(path.sep).join('/')).sort();
@@ -290,7 +316,16 @@ if (!pages.includes('404.html')) pages.push('pagina-inesistente-per-404');
 const t0 = Date.now();
 const server = await startServer();
 const origin = 'http://127.0.0.1:' + server.address().port + BASE;
-const browser = await chromium.launch();
+// Chromium di Playwright; se manca (o la versione di Playwright non supporta il sistema), il Google Chrome di sistema
+let browser;
+try {
+  browser = await chromium.launch();
+} catch (e) {
+  try { browser = await chromium.launch({ channel: 'chrome' }); } catch {
+    fail('Nessun browser disponibile: eseguire "npx playwright install chromium" (' + String(e.message).split('\n')[0] + ')');
+    process.exit(1);
+  }
+}
 const problems = new Map();
 const stats = { checks: 0 };
 

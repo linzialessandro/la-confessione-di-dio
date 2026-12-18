@@ -43,7 +43,8 @@ jobs:
         run: npm run check:site
 
       - name: Install Playwright Chromium
-        run: npx playwright install chromium
+        # Il runner ubuntu-latest non è supportato da Playwright 1.57: in quel caso si usa il Google Chrome già presente.
+        run: npx playwright install chromium || echo "Chromium di Playwright non disponibile, si usa Google Chrome di sistema"
 
       - name: Render check (contrast, labels, focus, overflow at 390 px)
         run: npm run check:render

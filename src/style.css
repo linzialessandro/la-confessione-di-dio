@@ -618,6 +618,12 @@ a:hover { color: var(--accent-hover); }
   margin: 1.75rem 0 0.4rem;
   color: var(--accent);
 }
+.privacy-sheet ul {
+  margin: 0 0 0.9rem;
+  padding-left: 1.3rem;
+  max-width: 66ch;
+}
+.privacy-sheet li { margin-bottom: 0.5rem; }
 .privacy-sheet p {
   margin: 0 0 0.9rem;
   max-width: 66ch;
