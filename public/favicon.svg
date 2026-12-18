@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="12" fill="#161B1D"/>
+  <rect x="7" y="7" width="50" height="50" rx="6" fill="none" stroke="#D4B77A" stroke-width="2.5" stroke-opacity="0.85"/>
+  <!-- 3x3 confessional grate bars -->
+  <line x1="23.5" y1="7" x2="23.5" y2="57" stroke="#D4B77A" stroke-width="2.5" stroke-opacity="0.85"/>
+  <line x1="40.5" y1="7" x2="40.5" y2="57" stroke="#D4B77A" stroke-width="2.5" stroke-opacity="0.85"/>
+  <line x1="7" y1="23.5" x2="57" y2="23.5" stroke="#D4B77A" stroke-width="2.5" stroke-opacity="0.85"/>
+  <line x1="7" y1="40.5" x2="57" y2="40.5" stroke="#D4B77A" stroke-width="2.5" stroke-opacity="0.85"/>
+  <!-- Center open diamond & subtle candle flame -->
+  <polygon points="32,20.5 43.5,32 32,43.5 20.5,32" fill="#161B1D" stroke="#D4B77A" stroke-width="2.5"/>
+  <path d="M32 25.5 C34.2 29.2 35 31.3 35 33.2 C35 35.1 33.7 36.5 32 36.5 C30.3 36.5 29 35.1 29 33.2 C29 31.3 29.8 29.2 32 25.5 Z" fill="#E8C77B"/>
+  <circle cx="32" cy="33.5" r="1.4" fill="#FFF8E7"/>
+</svg>

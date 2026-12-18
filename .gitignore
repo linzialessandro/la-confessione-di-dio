@@ -12,6 +12,16 @@ dist
 dist-ssr
 *.local
 
+# Generated during npm run build from libro/
+public/leggi/
+public/assets/katex/
+public/assets/fonts/
+public/assets/reader.css
+.epub-build/
+
+# LaTeX build artifacts
+libro/.build/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
@@ -22,4 +32,3 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-libro/.build/
