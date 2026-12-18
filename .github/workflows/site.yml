@@ -9,6 +9,8 @@ on:
       - 'public/**'
       - 'scripts/**'
       - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/site.yml'
       - 'libro/**'
   workflow_dispatch:
 
