@@ -1,0 +1,41 @@
+name: Controllo del sito (build, link, EPUB)
+
+on:
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'privacy.html'
+      - 'src/**'
+      - 'public/**'
+      - 'scripts/**'
+      - 'package.json'
+      - 'libro/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install Python Pillow (for EPUB cover)
+        run: python3 -m pip install --quiet Pillow
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build site, online chapters and EPUB
+        run: npm run build
+
+      - name: Run automated site checks
+        run: npm run check:site
