@@ -8,11 +8,13 @@
     "build:book": "node scripts/build-book-formats.mjs",
     "build": "npm run build:book && tsc && vite build",
     "check:site": "node scripts/check-site.mjs",
+    "check:render": "node scripts/check-render.mjs",
     "preview": "vite preview"
   },
   "devDependencies": {
     "autoprefixer": "^10.4.23",
     "katex": "^0.18.10",
+    "playwright": "1.57",
     "postcss": "^8.5.25",
     "tailwindcss": "^4.1.18",
     "typescript": "~5.9.3",
