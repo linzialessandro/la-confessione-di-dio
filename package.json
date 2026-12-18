@@ -12,10 +12,10 @@
   },
   "devDependencies": {
     "autoprefixer": "^10.4.23",
-    "katex": "^0.16.45",
+    "katex": "^0.18.2",
     "postcss": "^8.5.25",
     "tailwindcss": "^4.1.18",
     "typescript": "~5.9.3",
-    "vite": "^7.3.8"
+    "vite": "^8.4.4"
   }
 }
