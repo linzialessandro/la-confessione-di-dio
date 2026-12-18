@@ -756,8 +756,11 @@ body {
 .topbar a { color: var(--ink); text-decoration: none; }
 .topbar a:hover, .topbar a:focus-visible { color: var(--accent); text-decoration: underline; }
 .topbar-nav { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.topbar-nav a, .topbar-brand { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; justify-content: center; }
+.topbar-brand { justify-content: flex-start; }
 .topbar-brand { font-family: var(--serif); font-size: 1.1rem; font-weight: 600; }
 .theme-btn {
+  min-height: 44px;
   font-family: var(--sans); font-size: 0.8125rem;
   background: transparent; color: var(--ink);
   border: 1px solid var(--border); border-radius: 4px;
@@ -810,7 +813,9 @@ body {
 .chapter-body .theorem-head, .chapter-body .proof-head { margin-bottom: 0.4rem; }
 .chapter-body .proof { margin: 1rem 0 1.5rem; padding-left: 1rem; border-left: 1px solid var(--border); }
 .chapter-body .qed { float: right; color: var(--ink-muted); }
-.chapter-body .math-block { overflow-x: auto; padding: 0.65rem 0; text-align: center; }
+/* display: block anche per gli ambienti align* generati come <span>: su un elemento inline
+   overflow-x non si applica e la formula larga allarga tutta la pagina sul telefono. */
+.chapter-body .math-block { display: block; overflow-x: auto; padding: 0.65rem 0; text-align: center; }
 .chapter-body .katex { font-size: 1.02em; }
 
 .chapter-nav {
@@ -818,7 +823,9 @@ body {
   display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.75rem; align-items: center;
   font-family: var(--sans); font-size: 0.875rem;
 }
-.chapter-nav a { color: var(--accent); text-decoration: none; }
+/* Aree di tocco di almeno 44 px per i link di navigazione (prima alti 17 px). */
+.chapter-nav a { color: var(--accent); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.25rem; }
+.chapter-nav .nav-next a { justify-content: flex-end; }
 .chapter-nav a:hover, .chapter-nav a:focus-visible { text-decoration: underline; }
 .chapter-nav .nav-next { text-align: right; }
 .chapter-nav .nav-toc { text-align: center; color: var(--ink-muted); }
@@ -839,11 +846,12 @@ body {
   font-family: var(--sans); font-size: 0.8125rem; color: var(--ink-muted);
   display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;
 }
-.reader-footer a { color: var(--ink-muted); text-decoration: underline; }
+.reader-footer a { color: var(--ink-muted); text-decoration: underline; display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.2rem; }
 @media (max-width: 600px) {
   .reader-sheet { margin: 0; border-left: 0; border-right: 0; border-radius: 0; padding: 1.75rem 1.1rem 2.5rem; }
   .chapter-nav { grid-template-columns: 1fr; text-align: center; }
   .chapter-nav .nav-next { text-align: center; }
+  .chapter-nav a { justify-content: center; }
 }
 `;
 }

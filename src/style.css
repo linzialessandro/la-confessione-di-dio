@@ -101,6 +101,9 @@ a:hover { color: var(--accent-hover); }
   flex-wrap: wrap;
 }
 .site-brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-family: var(--serif);
   font-size: 1.25rem;
   font-weight: 600;
@@ -119,12 +122,18 @@ a:hover { color: var(--accent-hover); }
 .site-nav a {
   color: var(--ink-on-deep-muted);
   text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
 }
 .site-nav a:hover, .site-nav a:focus-visible {
   color: var(--brass);
   text-decoration: underline;
 }
 .theme-toggle {
+  min-height: 44px;
   font-family: var(--sans);
   font-size: 0.8125rem;
   background: transparent;
@@ -283,7 +292,13 @@ a:hover { color: var(--accent-hover); }
   border-top: 1px solid var(--border-deep);
   border-bottom: 1px solid var(--border-deep);
 }
-.band-deep a { color: var(--brass); }
+/* Solo i link di testo: i pulsanti (.btn) dentro la fascia scura tengono il colore del loro stile.
+   Con `.band-deep a` il pulsante della chat ereditava l'ottone, identico al suo sfondo (etichetta invisibile). */
+.band-deep a:not(.btn) { color: var(--brass); }
+/* I pulsanti-link mantengono il colore del testo in ogni stato, anche dopo la visita. */
+.btn-primary, .btn-primary:visited { color: #14181A; }
+.btn-secondary, .btn-secondary:visited { color: var(--ink-on-deep); }
+.btn-outline, .btn-outline:visited { color: var(--ink); }
 .band-deep .section-lead { color: var(--ink-on-deep-muted); }
 
 .container {
@@ -406,6 +421,7 @@ a:hover { color: var(--accent-hover); }
   gap: 1.25rem;
   font-size: 0.92rem;
 }
+.index-footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* Teachers Section (Per i docenti) */
 .lessons-grid {
@@ -602,6 +618,12 @@ a:hover { color: var(--accent-hover); }
   margin: 1.75rem 0 0.4rem;
   color: var(--accent);
 }
+.privacy-sheet ul {
+  margin: 0 0 0.9rem;
+  padding-left: 1.3rem;
+  max-width: 66ch;
+}
+.privacy-sheet li { margin-bottom: 0.5rem; }
 .privacy-sheet p {
   margin: 0 0 0.9rem;
   max-width: 66ch;
@@ -645,6 +667,9 @@ a:hover { color: var(--accent-hover); }
 }
 .footer-link {
   display: inline-flex;
+  min-height: 44px;
+  min-width: 44px;
+  justify-content: center;
   align-items: center;
   gap: 0.4rem;
   color: var(--ink-on-deep-muted);
