@@ -43,7 +43,7 @@ jobs:
         run: npm run check:site
 
       - name: Install Playwright Chromium
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install chromium
 
       - name: Render check (contrast, labels, focus, overflow at 390 px)
         run: npm run check:render

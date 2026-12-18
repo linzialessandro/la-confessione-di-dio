@@ -19,7 +19,7 @@
  * perché la regola «.band-deep a» vinceva su «.btn-primary».
  *
  * Uso: npm run build && npm run check:render
- * Browser: npx playwright install --with-deps chromium
+ * Browser: npx playwright install chromium
  */
 import fs from 'node:fs';
 import http from 'node:http';
